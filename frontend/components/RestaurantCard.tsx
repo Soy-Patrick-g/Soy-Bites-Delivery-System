@@ -15,16 +15,16 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const previewItems: RestaurantPreviewItem[] = restaurant.featuredItems ?? [];
 
   return (
-    <article className="surface-panel p-6">
+    <article className="surface-panel rounded-xl p-4 sm:p-5">
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-olive">{restaurant.cuisine}</p>
+          <p className="text-base font-semibold text-olive">{restaurant.cuisine}</p>
           {restaurant.brandName ? (
-            <p className="mt-2 text-sm font-semibold text-ink/60">{restaurant.brandName}</p>
+            <p className="mt-2 text-base font-semibold text-ink/75">{restaurant.brandName}</p>
           ) : null}
           <h3 className="mt-2 text-2xl font-semibold text-ink">{restaurant.name}</h3>
           {restaurant.brandName && restaurant.brandName !== restaurant.name ? (
-            <p className="mt-1 text-xs uppercase tracking-[0.16em] text-olive">Branch</p>
+            <p className="mt-1 text-sm font-semibold text-olive">Branch</p>
           ) : null}
         </div>
         <StarRatingDisplay
@@ -33,23 +33,18 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
           className="rounded-full bg-citrus/20 px-3 py-2 text-sm font-medium text-ink"
         />
       </div>
-      <p className="mb-5 text-sm leading-6 text-ink/70">{restaurant.description}</p>
-      <div className="mb-5 grid gap-3">
+      <p className="mb-4 text-base leading-6 text-ink/80">{restaurant.description}</p>
+      <div className="mb-4 grid grid-cols-2 gap-3">
         {previewItems.map((item) => (
-          <div key={item.id} className="grid grid-cols-[72px_1fr] gap-3 rounded-2xl bg-cream/80 px-3 py-3">
-            <div className="relative h-[72px] overflow-hidden rounded-2xl bg-cream">
+          <div key={item.id} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-line/10 bg-white">
+            <div className="relative aspect-[4/3] overflow-hidden bg-cream">
               {item.imageUrl ? (
                 <img src={item.imageUrl} alt={item.name} loading="lazy" className="h-full w-full object-cover" />
-              ) : (
-                <div className="h-full w-full bg-cream" />
-              )}
+              ) : <div className="h-full w-full bg-cream" aria-hidden="true" />}
             </div>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-semibold text-ink">{item.name}</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-olive">Featured dish</p>
-                <p className="mt-2 text-sm font-semibold text-ink">{formatCurrency(item.price)}</p>
-              </div>
+            <div className="flex flex-1 flex-col p-3">
+              <p className="line-clamp-2 min-h-12 text-base font-semibold leading-6 text-ink">{item.name}</p>
+              <p className="mt-1 text-base font-bold text-ink">{formatCurrency(item.price)}</p>
               <button
                 type="button"
                 onClick={() =>
@@ -62,7 +57,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
                     imageUrl: item.imageUrl
                   })
                 }
-                className="rounded-full bg-ember px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-ember/90"
+                className="mt-3 min-h-12 w-full rounded-xl bg-ember px-2 py-2 text-base font-semibold text-white transition hover:bg-ember/90"
               >
                 {getQuantity(item.id) > 0 ? `Add more (${getQuantity(item.id)})` : "Add to cart"}
               </button>
@@ -71,24 +66,24 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
         ))}
       </div>
       {previewItems.length === 0 ? (
-        <p className="mb-5 rounded-2xl bg-cream/80 px-4 py-3 text-sm text-ink/70">
+        <p className="mb-5 rounded-xl bg-cream/80 px-4 py-3 text-base text-ink/80">
           This restaurant has not published any available foods yet.
         </p>
       ) : null}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-ink/70">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-base text-ink/80">
         <span>{restaurant.distanceKm?.toFixed(1) ?? "Nearby"} km away</span>
         <span>{formatCurrency(restaurant.estimatedDeliveryFee ?? 0)} delivery</span>
       </div>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
           href={`/restaurants/${restaurant.id}`}
-          className="secondary-action px-4 py-2"
+          className="secondary-action min-h-12 px-4 py-2"
         >
           View full menu
         </Link>
         <Link
           href="/checkout"
-          className="gold-action px-4 py-2"
+          className="gold-action min-h-12 px-4 py-2"
         >
           Go to cart
         </Link>

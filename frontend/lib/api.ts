@@ -847,7 +847,7 @@ export async function createOwnerWithdrawal(token: string, payload: CreateWithdr
 }
 
 export function formatCurrency(amount: number) {
-  return `gh₵${new Intl.NumberFormat("en-GH", {
+  return `GH₵${new Intl.NumberFormat("en-GH", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   }).format(amount)}`;

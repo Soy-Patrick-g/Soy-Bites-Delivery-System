@@ -10,19 +10,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ember: "#c45139",
-        citrus: "#e8b85d",
-        olive: "#456459",
-        cream: "#f2f3ed",
-        ink: "#192b25",
+        ember: "#c8391b",
+        citrus: "#f2a93b",
+        olive: "#2f6b3c",
+        cream: "#f8f0e5",
+        ink: "#3b2416",
         luxury: "rgb(var(--color-luxury) / <alpha-value>)",
         surface: "rgb(var(--color-surface) / <alpha-value>)",
         line: "rgb(var(--color-line) / <alpha-value>)",
         muted: "rgb(var(--color-muted) / <alpha-value>)"
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "sans-serif"],
-        serif: ["var(--font-display)", "serif"]
+        sans: ["DM Sans", "var(--font-sans)", "sans-serif"],
+        serif: ["Bricolage Grotesque", "var(--font-display)", "sans-serif"]
       },
       boxShadow: {
         soft: "0 14px 36px rgba(var(--shadow-color), 0.10)"

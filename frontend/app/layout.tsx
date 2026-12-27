@@ -13,8 +13,8 @@ import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
 const displayFont = localFont({
   src: [
-    { path: "./fonts/CrimsonPro-Regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/CrimsonPro-Bold.ttf", weight: "700", style: "normal" }
+    { path: "./fonts/InstrumentSans-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/InstrumentSans-Bold.ttf", weight: "700", style: "normal" }
   ],
   variable: "--font-display",
   display: "swap"
