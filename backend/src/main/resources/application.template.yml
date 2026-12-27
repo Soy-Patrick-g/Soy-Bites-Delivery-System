@@ -1,0 +1,57 @@
+# Copy this file to application.yml (gitignored) and replace the CHANGE_ME values.
+spring:
+  application:
+    name: foodhub-platform
+  datasource:
+    url: jdbc:postgresql://localhost:5432/soybites
+    username: postgres
+    password: CHANGE_ME
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    # Must be at least 32 bytes long. Generate one with: openssl rand -hex 48
+    secret: CHANGE_ME_WITH_A_LONG_RANDOM_SECRET_AT_LEAST_32_BYTES
+    expiration-ms: 86400000
+  session:
+    max-active-ips: 2
+  delivery:
+    base-fee: 10
+    fee-per-km: 2
+    free-delivery-under-km: 3
+    commission:
+      type: DELIVERY_FEE_PERCENTAGE
+      fixed-amount: 25
+      percentage: 60
+  auth:
+    password-reset:
+      token-validity-minutes: 30
+      expose-reset-link: true
+      frontend-reset-url: http://localhost:3000/reset-password
+  brevo:
+    enabled: false
+    api-key: CHANGE_ME
+    base-url: https://api.brevo.com/v3
+    sender-email: CHANGE_ME
+    sender-name: SOY BITES
+  cloudinary:
+    enabled: false
+    cloud-name: CHANGE_ME
+    api-key: CHANGE_ME
+    api-secret: CHANGE_ME
+    folder: foodhub/menu-items
+  paystack:
+    enabled: false
+    base-url: https://api.paystack.co
+    secret-key: CHANGE_ME
+    callback-url: http://localhost:8080/api/orders/payment/verify
