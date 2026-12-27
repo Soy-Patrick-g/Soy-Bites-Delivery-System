@@ -165,9 +165,10 @@ export function RestaurantDetailClient({ id }: { id: string }) {
                           {formatCurrency(item.price)}
                         </span>
                       </div>
-                      <div className="mt-4 flex gap-3 text-xs uppercase tracking-[0.16em] text-olive">
-                        {item.vegetarian ? <span>Vegetarian</span> : <span>Protein-rich</span>}
-                        {item.spicy ? <span>Hot</span> : <span>Mild</span>}
+                      <div className="mt-4 flex flex-wrap items-center gap-3">
+                        {item.vegetarian ? <span className="rounded-full bg-olive/10 px-3 py-2 text-sm font-semibold text-olive">Vegetarian</span> : null}
+                        {item.spicy ? <span className="rounded-full bg-citrus/25 px-3 py-2 text-sm font-semibold text-ink">Spicy</span> : null}
+                        <Link href={`/restaurants/${restaurant.id}/menu/${item.id}`} className="secondary-action min-h-12 px-4 py-2">View item</Link>
                       </div>
                     </div>
                   </div>

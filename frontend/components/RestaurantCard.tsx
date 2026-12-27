@@ -45,6 +45,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
             <div className="flex flex-1 flex-col p-3">
               <p className="line-clamp-2 min-h-12 text-base font-semibold leading-6 text-ink">{item.name}</p>
               <p className="mt-1 text-base font-bold text-ink">{formatCurrency(item.price)}</p>
+              <Link href={`/restaurants/${restaurant.id}/menu/${item.id}`} className="mt-3 inline-flex min-h-12 items-center justify-center rounded-xl border border-line/15 px-2 text-base font-semibold text-ink hover:bg-cream">Item details</Link>
               <button
                 type="button"
                 onClick={() =>
