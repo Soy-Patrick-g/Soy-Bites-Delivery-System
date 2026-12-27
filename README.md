@@ -50,28 +50,63 @@ SOY BITES is a full-stack, location-aware, multi-vendor food ordering platform b
 
 ## Running the Project
 
-### Backend
+### One-time setup
 
-1. Install Java 17 and Maven.
-2. Configure your database and environment variables.
-3. Run:
-
-```bash
-cd backend
-mvn spring-boot:run
-```
-
-### Frontend
-
-1. Install Node.js.
-2. Configure `frontend/.env.local` if needed.
-3. Run:
+1. Install **Java 17** and **Node.js** (both are already on this machine).
+2. Maven is installed locally at `%USERPROFILE%\tools\apache-maven-3.9.9\bin`. Add that folder to your `PATH`, or call `mvn` by its full path in the commands below. A user-level `%USERPROFILE%\.m2\settings.xml` points Maven Central at a faster mirror; keep that file if you reinstall Maven.
+3. Install frontend packages (from the repo root):
 
 ```bash
 cd frontend
 npm install
+cd ..
+```
+
+4. Copy the backend config template and fill in your values:
+
+```bash
+copy backend\src\main\resources\application.template.yml backend\src\main\resources\application.yml
+```
+
+   Edit `backend/src/main/resources/application.yml` and set:
+   - `spring.datasource.url` / `username` / `password` for your PostgreSQL database
+   - `app.brevo.*` and set `app.brevo.enabled: true` if you want password-reset emails
+   - `app.cloudinary.*` and set `app.cloudinary.enabled: true` if you want image uploads
+   - `app.paystack.*` and set `app.paystack.enabled: true` if you want live payments
+
+   All of these integrations are disabled by default, so the app runs without them. Payments fall back to a simulated flow and password-reset links are returned in the API response when Brevo is off.
+
+5. The frontend API URL is set in `frontend/.env.local` (gitignored). The default `http://127.0.0.1:8080/api` works for local runs.
+
+### Backend
+
+```bash
+cd backend
+"%USERPROFILE%\tools\apache-maven-3.9.9\bin\mvn" spring-boot:run
+```
+
+The API listens on `http://localhost:8080`. JPA `ddl-auto: update` creates/alters tables in the configured database, and `DataSeeder` inserts the demo accounts on first run.
+
+### Frontend
+
+In a second terminal:
+
+```bash
+cd frontend
 npm run dev
 ```
+
+Open `http://localhost:3000`. The backend CORS config allows both `localhost:3000` and `127.0.0.1:3000`.
+
+### Quick start script
+
+Once setup is done, both servers can be started from the repo root with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run-dev.ps1
+```
+
+It opens two terminal windows (backend on 8080, frontend on 3000) and creates `application.yml` from the template if it is missing.
 
 ## Demo Accounts
 
