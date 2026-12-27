@@ -11,7 +11,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-cream transition hover:bg-white/10"
+      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line/20 bg-surface-soft px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-cream sm:px-4 sm:tracking-[0.18em]"
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       aria-pressed={isDark}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}

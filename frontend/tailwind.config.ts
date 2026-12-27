@@ -10,11 +10,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ember: "#ab3c27",
-        citrus: "#efb736",
-        olive: "#4d6b4d",
-        cream: "#f8f1e3",
-        ink: "#1e1b18",
+        ember: "#c45139",
+        citrus: "#e8b85d",
+        olive: "#456459",
+        cream: "#f2f3ed",
+        ink: "#192b25",
         luxury: "rgb(var(--color-luxury) / <alpha-value>)",
         surface: "rgb(var(--color-surface) / <alpha-value>)",
         line: "rgb(var(--color-line) / <alpha-value>)",
@@ -25,10 +25,7 @@ const config: Config = {
         serif: ["var(--font-display)", "serif"]
       },
       boxShadow: {
-        soft: "0 24px 80px rgba(var(--shadow-color), 0.18)"
-      },
-      backgroundImage: {
-        grid: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.2) 1px, transparent 0)"
+        soft: "0 14px 36px rgba(var(--shadow-color), 0.10)"
       }
     }
   },

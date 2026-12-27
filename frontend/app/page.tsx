@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useBrowseLocation } from "@/components/BrowseLocationProvider";
 import { useCart } from "@/components/CartProvider";
@@ -53,39 +54,52 @@ export default function HomePage() {
 
   return (
     <main className="pb-20">
-      <section className="hero-grid bg-grid">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+      <section className="overflow-hidden bg-ink text-cream">
+        <div className="mx-auto grid max-w-7xl gap-9 px-4 py-11 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-16">
           <div>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.24em] text-olive">
-              {location.city || "Live"} Delivery Network
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-citrus">
+              <span className="h-2 w-2 rounded-full bg-citrus" /> {location.city || "Your neighbourhood"} · Local delivery
             </p>
-            <h1 className="max-w-3xl font-serif text-4xl leading-none text-ink sm:text-5xl lg:text-6xl">
-              One cart, many kitchens, routed by where your customer actually is.
+            <h1 className="max-w-3xl font-serif text-5xl leading-[.98] text-cream sm:text-6xl lg:text-7xl">
+              A good meal is closer than you think.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/72">
-              Discover restaurants near your chosen location, see delivery estimates before you order, and track every order from confirmation to your door.
+            <p className="mt-5 max-w-xl text-base leading-7 text-cream/75 sm:text-lg">
+              Find neighbourhood kitchens, bring dishes from different restaurants into one cart, and follow every delivery to your door.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
                 href="#marketplace"
-                className="rounded-full bg-ember px-6 py-3 text-sm font-semibold text-white transition hover:bg-ember/90"
+                className="rounded-xl bg-citrus px-5 py-3 text-sm font-bold text-ink transition hover:bg-citrus/90"
               >
                 Browse foods
               </Link>
               <Link
                 href="/dashboard"
-                className="rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink transition hover:bg-white/70"
+                className="rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-cream transition hover:bg-white/10"
               >
                 Open dashboard
               </Link>
             </div>
           </div>
 
-          <div className="mesh-card rounded-[36px] border border-white/60 p-8 shadow-soft">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-olive">Location overview</p>
+          <div className="rounded-2xl border border-white/15 bg-white/5 p-5 sm:p-6">
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-citrus">Made for nearby</p>
+                <p className="mt-1 text-sm text-cream/65">Your local delivery snapshot</p>
+              </div>
+              <Image
+                src="/images/soy-bites-route-canvas.png"
+                alt="Illustration of neighbourhood kitchen routes meeting around a shared bowl"
+                width={1200}
+                height={1200}
+                priority
+                className="h-24 w-24 shrink-0 rounded-xl border border-white/15 object-cover sm:h-28 sm:w-28"
+              />
+            </div>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <div className="rounded-3xl bg-ink p-5 text-cream">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-cream">
                 <p className="text-sm text-cream/65">Closest restaurant to your selected location</p>
                 <h2 className="mt-3 text-3xl font-semibold">{fastest?.name ?? "Loading..."}</h2>
                 <p className="mt-3 text-sm text-cream/70">
@@ -96,7 +110,7 @@ export default function HomePage() {
                   Based on: {location.address}
                 </p>
               </div>
-              <div className="rounded-3xl bg-citrus/30 p-5">
+              <div className="rounded-xl bg-cream p-5">
                 <p className="text-sm text-ink/60">Your browsing location</p>
                 <p className="mt-3 text-sm font-semibold text-ink">{location.address}</p>
                 <p className="mt-2 text-sm text-ink/80">
@@ -145,7 +159,7 @@ export default function HomePage() {
       </section>
 
       <section id="marketplace" className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-8 flex items-end justify-between gap-4">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-olive">Nearby now</p>
             <h2 className="mt-2 text-4xl font-serif text-ink">All restaurants, with foods you can add to cart</h2>

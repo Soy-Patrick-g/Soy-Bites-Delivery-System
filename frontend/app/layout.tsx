@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
@@ -11,15 +11,22 @@ import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
-const display = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-display"
+const displayFont = localFont({
+  src: [
+    { path: "./fonts/CrimsonPro-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/CrimsonPro-Bold.ttf", weight: "700", style: "normal" }
+  ],
+  variable: "--font-display",
+  display: "swap"
 });
 
-const sans = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-sans"
+const sansFont = localFont({
+  src: [
+    { path: "./fonts/InstrumentSans-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/InstrumentSans-Bold.ttf", weight: "700", style: "normal" }
+  ],
+  variable: "--font-sans",
+  display: "swap"
 });
 
 export const metadata: Metadata = {
@@ -29,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${displayFont.variable} ${sansFont.variable}`}>
       <body className="font-sans text-ink antialiased">
         <ThemeProvider>
           <BrowseLocationProvider>
