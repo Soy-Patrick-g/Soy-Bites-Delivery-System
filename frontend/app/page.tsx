@@ -7,14 +7,14 @@ import { useBrowseLocation } from "@/components/BrowseLocationProvider";
 import { useCart } from "@/components/CartProvider";
 import { LocationPicker } from "@/components/LocationPicker";
 import { LocationMap } from "@/components/LocationMap";
-import { RestaurantCard } from "@/components/RestaurantCard";
+import { StarRatingDisplay } from "@/components/StarRatingDisplay";
 import { useSlowLoadNotice } from "@/hooks/useSlowLoadNotice";
 import { formatCurrency, getRestaurants } from "@/lib/api";
 import type { RestaurantSummary } from "@/lib/types";
 
 export default function HomePage() {
   const { location, isReady: locationReady, isLocating, error: locationError, setLocation, useCurrentLocation, clearError } = useBrowseLocation();
-  const { itemCount, subtotal, items, isReady: cartReady, clearCart } = useCart();
+  const { itemCount, subtotal, items, isReady: cartReady, clearCart, setQuantity, addItem, getQuantity } = useCart();
   const [restaurants, setRestaurants] = useState<RestaurantSummary[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -45,7 +45,7 @@ export default function HomePage() {
 
   return (
     <main className="pb-28">
-      <section className="app-shell pt-5 sm:pt-8">
+      <section className="app-shell max-w-[1440px] pt-5 sm:pt-8">
         <div className="grid overflow-hidden rounded-xl border border-line/10 bg-white shadow-soft lg:grid-cols-[1.05fr_.95fr]">
           <div className="flex flex-col items-start justify-center p-5 sm:p-8 lg:p-12">
             <p className="eyebrow">{location.city || "Your neighbourhood"} · Local food</p>
@@ -64,15 +64,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Restaurant cuisine filters" className="app-shell mt-5 flex gap-2 overflow-x-auto pb-1">
+      <section aria-label="Restaurant cuisine filters" className="app-shell max-w-[1440px] mt-5 flex gap-2 overflow-x-auto pb-1">
         {["All", ...cuisines].map((cuisine) => <button key={cuisine} type="button" aria-pressed={selectedCuisine === cuisine} onClick={() => setSelectedCuisine(cuisine)} className={`min-h-12 shrink-0 rounded-full border px-5 text-base font-semibold ${selectedCuisine === cuisine ? "border-ember bg-ember text-white" : "border-line/15 bg-white text-ink hover:bg-cream"}`}>{cuisine === "All" ? "All kitchens" : cuisine}</button>)}
         <a href="#coverage-map" className="inline-flex min-h-12 shrink-0 items-center rounded-full border border-line/15 bg-white px-5 text-base font-semibold text-ink hover:bg-cream">Map</a>
         <Link href="/checkout" className="inline-flex min-h-12 shrink-0 items-center rounded-full border border-line/15 bg-white px-5 text-base font-semibold text-ink hover:bg-cream">Cart{cartReady ? ` · ${itemCount}` : ""}</Link>
       </section>
 
-      {cartReady && itemCount > 0 ? <details className="app-shell mt-3"><summary className="min-h-12 cursor-pointer rounded-xl border border-line/10 bg-white px-4 py-3 text-base font-semibold text-ink">Cart items · {itemCount}</summary><ul className="mt-2 grid gap-2 sm:grid-cols-2">{items.slice(0, 6).map((item) => <li key={item.menuItemId} className="rounded-xl bg-cream px-4 py-3 text-base text-ink">{item.quantity} × {item.itemName} · {item.restaurantName}</li>)}</ul></details> : null}
-
-      <section id="marketplace" className="app-shell scroll-mt-24 pt-8 sm:pt-12">
+      <section id="marketplace" className="app-shell max-w-[1440px] scroll-mt-24 pt-8 sm:pt-12">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="eyebrow">Nearby now</p>
@@ -97,10 +95,15 @@ export default function HomePage() {
           {showPicker ? <div className="mt-4"><LocationPicker title="Choose your browsing location" description="Nearby restaurants and delivery estimates update from this location." value={location} onChange={(next) => { setLocation(next); setShowPicker(false); }} heightClassName="h-[320px]" /></div> : null}
         </div>
 
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <div id="coverage-map" className="scroll-mt-24">
           {isLoading ? <div className="surface-panel p-5 text-base text-ink/75">Loading nearby restaurants…{showSlowLoadNotice ? <p className="mt-2">Still waiting for the restaurant list.</p> : null}</div> : error ? <div role="alert" className="surface-panel p-5 text-base text-red-800">{error}</div> : (
             <>
-              {visibleRestaurants.length ? <div className="grid gap-4 sm:grid-cols-2">{visibleRestaurants.map((restaurant) => <RestaurantCard key={restaurant.id} restaurant={restaurant} />)}</div> : <div className="surface-panel p-5 text-base text-ink/75">{restaurants.length ? "No kitchens match this cuisine." : "No restaurants are available for this area yet. Try another nearby location or check back soon."}</div>}
+              {visibleRestaurants.some((restaurant) => restaurant.featuredItems?.length) ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{visibleRestaurants.flatMap((restaurant) => (restaurant.featuredItems ?? []).map((item) => <article key={`${restaurant.id}-${item.id}`} className="surface-panel flex min-w-0 flex-col overflow-hidden rounded-xl">
+                <Link href={`/restaurants/${restaurant.id}/menu/${item.id}`} aria-label={`View ${item.name} details`} className="group block"><div className="aspect-[4/3] overflow-hidden bg-cream">{item.imageUrl ? <img src={item.imageUrl} alt={item.name} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" /> : <div className="grid h-full place-items-center px-4 text-center text-base text-ink/70">Photo unavailable</div>}</div></Link>
+                <div className="p-4 pb-0"><div className="flex items-center justify-between gap-2"><Link href={`/restaurants/${restaurant.id}`} className="truncate text-sm font-semibold text-olive underline-offset-4 hover:underline">{restaurant.name}</Link><StarRatingDisplay rating={restaurant.averageRating} showValue className="shrink-0 rounded-full bg-citrus/20 px-2 py-1 text-sm font-medium text-ink" /></div><p className="mt-2 line-clamp-2 min-h-12 text-sm leading-5 text-ink/75">{restaurant.description}</p><Link href={`/restaurants/${restaurant.id}/menu/${item.id}`} className="mt-2 block"><h3 className="line-clamp-2 min-h-12 text-lg font-bold leading-6 text-ink">{item.name}</h3></Link><p className="mt-2 text-lg font-bold text-ink">{formatCurrency(item.price)}</p><p className="mt-2 text-sm text-ink/75">{restaurant.distanceKm?.toFixed(1) ?? "Nearby"} km · {formatCurrency(restaurant.estimatedDeliveryFee ?? 0)} delivery</p></div>
+                <div className="mt-auto p-4 pt-3"><button type="button" onClick={() => addItem({ menuItemId:item.id, restaurantId:restaurant.id, restaurantName:restaurant.name, itemName:item.name, price:item.price, imageUrl:item.imageUrl })} className="primary-action w-full">{getQuantity(item.id) > 0 ? `Add more (${getQuantity(item.id)})` : "Add to cart"}</button></div>
+              </article>))}</div> : <div className="surface-panel p-5 text-base text-ink/75">{restaurants.length ? "No menu items are available for this cuisine yet." : "No restaurants are available for this area yet. Try another nearby location or check back soon."}</div>}
               <details className="surface-panel mt-5 overflow-hidden">
                 <summary className="min-h-14 cursor-pointer px-5 py-4 text-base font-semibold text-ink focus-visible:outline-offset-[-3px]">View nearby kitchens on the map</summary>
                 <div className="px-4 pb-4"><LocationMap restaurants={restaurants.map((restaurant) => ({ id: String(restaurant.id), label: restaurant.name, address: restaurant.address, latitude: restaurant.latitude, longitude: restaurant.longitude, distanceKm: restaurant.distanceKm, estimatedDeliveryFee: restaurant.estimatedDeliveryFee }))} deliveryPoint={{ id: "browse-location", label: "Your selected location", address: location.address, latitude: location.latitude, longitude: location.longitude }} /></div>
@@ -108,9 +111,19 @@ export default function HomePage() {
             </>
           )}
         </div>
+        <aside aria-label="Cart summary" className="hidden xl:sticky xl:top-24 xl:block">
+          <div className="surface-panel p-5">
+            <div className="flex items-center justify-between gap-3"><div><p className="eyebrow">Your order</p><h2 className="mt-1 text-2xl font-bold text-ink">Cart <span className="text-base font-semibold">({cartReady ? itemCount : 0})</span></h2></div><Link href="/checkout" className="text-base font-semibold text-ember underline underline-offset-4">Open cart</Link></div>
+            {cartReady && items.length ? <ul className="mt-5 max-h-[45vh] space-y-4 overflow-y-auto pr-1">{items.map((item) => <li key={item.menuItemId} className="border-b border-line/10 pb-4 last:border-0"><div className="flex justify-between gap-3"><div className="min-w-0"><p className="line-clamp-2 text-base font-semibold text-ink">{item.itemName}</p><p className="mt-1 text-sm text-ink/75">{item.restaurantName}</p></div><p className="shrink-0 text-base font-bold text-ink">{formatCurrency(item.price * item.quantity)}</p></div><div className="mt-2 flex items-center gap-3"><button type="button" aria-label={`Remove one ${item.itemName}`} onClick={() => setQuantity(item.menuItemId,item.quantity - 1)} className="grid h-10 w-10 place-items-center rounded-lg border border-line/15 text-lg">−</button><span aria-live="polite" className="min-w-5 text-center text-base font-semibold">{item.quantity}</span><button type="button" aria-label={`Add one ${item.itemName}`} onClick={() => setQuantity(item.menuItemId,item.quantity + 1)} className="grid h-10 w-10 place-items-center rounded-lg border border-line/15 text-lg">+</button></div></li>)}</ul> : <p className="mt-5 rounded-xl bg-cream p-4 text-base leading-6 text-ink/75">Your cart is empty. Add a menu item to start an order.</p>}
+            <div className="mt-5 flex items-center justify-between border-t border-line/10 pt-4"><span className="text-base font-semibold text-ink">Subtotal</span><span className="text-xl font-bold text-ink">{formatCurrency(subtotal)}</span></div>
+            <Link href="/checkout" className="primary-action mt-4 w-full">View cart</Link>
+            {cartReady && itemCount > 0 ? <button type="button" onClick={clearCart} className="secondary-action mt-2 w-full">Clear cart</button> : null}
+          </div>
+        </aside>
+        </div>
       </section>
 
-      <section className="app-shell pt-12 sm:pt-16">
+      <section className="app-shell max-w-[1440px] pt-12 sm:pt-16">
         <p className="eyebrow">How ordering works</p>
         <h2 className="mt-2 text-3xl text-ink">Three quick steps</h2>
         <ol className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -118,7 +131,7 @@ export default function HomePage() {
         </ol>
       </section>
 
-      {cartReady && itemCount > 0 ? <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/15 bg-surface/98 p-3 shadow-[0_-4px_18px_rgba(59,36,22,.10)]"><div className="app-shell flex items-center justify-between gap-3"><div><p className="text-sm text-ink/75">{itemCount} item{itemCount === 1 ? "" : "s"}</p><p className="text-lg font-bold text-ink">{formatCurrency(subtotal)}</p></div><Link href="/checkout" className="primary-action min-h-12 flex-1 sm:flex-none">View cart</Link><button type="button" onClick={clearCart} className="secondary-action min-h-12 px-3 sm:px-5">Clear</button></div></div> : null}
+      {cartReady && itemCount > 0 ? <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/15 bg-surface/98 p-3 shadow-[0_-4px_18px_rgba(59,36,22,.10)] xl:hidden"><div className="app-shell flex items-center justify-between gap-3"><div><p className="text-sm text-ink/75">{itemCount} item{itemCount === 1 ? "" : "s"}</p><p className="text-lg font-bold text-ink">{formatCurrency(subtotal)}</p></div><Link href="/checkout" className="primary-action min-h-12 flex-1 sm:flex-none">View cart</Link><button type="button" onClick={clearCart} className="secondary-action min-h-12 px-3 sm:px-5">Clear</button></div></div> : null}
     </main>
   );
 }

@@ -83,7 +83,7 @@ export function MenuItemDetailClient({ restaurantId, menuItemId }: { restaurantI
   }
 
   return (
-    <main className="app-shell max-w-5xl pb-40 pt-4 sm:pb-32 sm:pt-8">
+    <main className="app-shell max-w-[1440px] pb-40 pt-4 sm:pb-32 sm:pt-8 lg:pb-16">
       <div className="mb-4 flex items-center justify-between gap-3">
         <Link href={`/restaurants/${restaurant.id}`} className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line/15 bg-white px-4 font-semibold text-ink hover:bg-cream">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="m15 18-6-6 6-6"/><path d="M9 12h11"/></svg>
@@ -91,13 +91,13 @@ export function MenuItemDetailClient({ restaurantId, menuItemId }: { restaurantI
         </Link>
       </div>
 
-      <article>
-        <div className="relative aspect-[4/3] max-h-[560px] overflow-hidden rounded-xl bg-cream sm:aspect-[16/9]">
+      <article className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,.85fr)] lg:items-start xl:gap-12">
+        <div className="relative aspect-[4/3] max-h-[720px] overflow-hidden rounded-xl bg-cream sm:aspect-[16/9] lg:aspect-[4/3]">
           {menuItem.imageUrl ? <img src={menuItem.imageUrl} alt={menuItem.name} fetchPriority="high" className="h-full w-full object-cover" /> : <div className="grid h-full w-full place-items-center px-5 text-center text-base font-medium text-ink/75">No photo has been added for this menu item.</div>}
         </div>
 
-        <div className="mx-auto max-w-3xl">
-          <div className="mt-6 flex flex-wrap items-start justify-between gap-3 sm:mt-8">
+        <div className="lg:sticky lg:top-24">
+          <div className="mt-6 flex flex-wrap items-start justify-between gap-3 sm:mt-8 lg:mt-0">
             <div className="min-w-0 flex-1">
               <p className="text-base font-semibold text-olive">{restaurant.name} · {restaurant.cuisine}</p>
               <h1 className="mt-2 text-3xl font-bold leading-tight text-ink sm:text-4xl">{menuItem.name}</h1>
@@ -126,10 +126,15 @@ export function MenuItemDetailClient({ restaurantId, menuItemId }: { restaurantI
           </section>
 
           {!menuItem.available ? <p role="status" className="mt-6 rounded-xl bg-cream px-4 py-3 text-base font-semibold text-ink/80">This item is currently unavailable.</p> : null}
+          <div className="mt-7 hidden rounded-xl border border-line/10 bg-white p-5 shadow-sm lg:block">
+            <div className="flex items-center justify-between gap-3"><span className="text-base text-ink/75">{quantity} × {formatCurrency(menuItem.price)}</span><span className="text-2xl font-bold text-ink">{formatCurrency(lineTotal)}</span></div>
+            <button type="button" disabled={!menuItem.available} onClick={addToCart} className="primary-action mt-4 w-full">{menuItem.available ? "Add to cart" : "Unavailable"}</button>
+            <p role="status" aria-live="polite" className="pt-2 text-center text-sm font-semibold text-olive">{addedMessage}</p>
+          </div>
         </div>
       </article>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/15 bg-surface p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(59,36,22,.10)]">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/15 bg-surface p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(59,36,22,.10)] lg:hidden">
         <div className="app-shell flex items-center gap-3">
           <div className="min-w-0 flex-1 sm:flex-none sm:min-w-36">
             <p className="text-sm text-ink/75">{quantity} × {formatCurrency(menuItem.price)}</p>

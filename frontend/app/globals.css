@@ -52,13 +52,13 @@ body {
   overflow-x: hidden;
   background: var(--page-base-start);
   color: var(--text-main);
-  font-family: var(--font-sans);
+  font-family: "DM Sans", var(--font-sans), sans-serif;
   transition: background-color 180ms ease, color 180ms ease;
   font-size: 16px;
 }
 .text-xs, .text-sm { font-size: 1rem; line-height: 1.4; }
 h1, h2, h3 { text-wrap: pretty; }
-h1, h2 { font-family: var(--font-display); }
+h1, h2 { font-family: "Bricolage Grotesque", var(--font-display), sans-serif; }
 
 img { max-width: 100%; }
 ::selection { background: rgba(232, 184, 93, 0.42); color: #192b25; }

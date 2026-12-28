@@ -247,7 +247,7 @@ export function CheckoutClient() {
 
   return (
     <Shell>
-      <section className="grid gap-8 lg:grid-cols-[1fr_420px]">
+      <section className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_400px] xl:items-start">
         <div className="space-y-8">
           <section className="rounded-[32px] border border-white/50 bg-white/85 p-5 shadow-soft sm:p-6 lg:p-8">
             <h2 className="text-2xl font-semibold text-ink">How you’ll get your order</h2>
@@ -355,7 +355,7 @@ export function CheckoutClient() {
           </section>
         </div>
 
-        <aside className="rounded-[32px] bg-ink p-5 text-cream shadow-soft sm:p-6 lg:p-8">
+        <aside className="rounded-xl bg-ink p-5 text-cream shadow-soft sm:p-6 lg:p-8 xl:sticky xl:top-24">
           <p className="text-sm uppercase tracking-[0.22em] text-cream/60">Combined order summary</p>
           <h2 className="mt-4 text-3xl font-semibold">Proceed to one checkout</h2>
           <div className="mt-6 space-y-6">
@@ -418,7 +418,7 @@ export function CheckoutClient() {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+    <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-12">
       <div className="mb-8">
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-olive">Checkout</p>
         <h1 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">Review the foods you added to your cart</h1>
