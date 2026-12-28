@@ -15,6 +15,7 @@ public record RestaurantSummaryResponse(
         Double latitude,
         Double longitude,
         BigDecimal averageRating,
+        long reviewCount,
         Double distanceKm,
         BigDecimal estimatedDeliveryFee,
         List<RestaurantPreviewItemResponse> featuredItems

@@ -75,7 +75,7 @@ public class RestaurantService {
         Restaurant restaurant = restaurantRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant not found"));
 
-        List<MenuItemResponse> menu = menuItemRepository.findByRestaurantIdAndAvailableTrue(id)
+        List<MenuItemResponse> menu = menuItemRepository.findByRestaurantIdOrderByNameAsc(id)
                 .stream()
                 .map(this::toMenuItemResponse)
                 .toList();
@@ -103,7 +103,9 @@ public class RestaurantService {
                 restaurant.getCity(),
                 restaurant.getLatitude(),
                 restaurant.getLongitude(),
+                restaurant.isVerified(),
                 restaurant.getAverageRating(),
+                reviews.size(),
                 summary.distanceKm(),
                 summary.estimatedDeliveryFee(),
                 menu,
@@ -182,6 +184,7 @@ public class RestaurantService {
                 restaurant.getLatitude(),
                 restaurant.getLongitude(),
                 restaurant.getAverageRating(),
+                reviewRepository.countByRestaurantId(restaurant.getId()),
                 distance == null ? null : BigDecimal.valueOf(distance).setScale(2, RoundingMode.HALF_UP).doubleValue(),
                 fee,
                 menuItemRepository.findByRestaurantIdAndAvailableTrueOrderByNameAsc(restaurant.getId()).stream()

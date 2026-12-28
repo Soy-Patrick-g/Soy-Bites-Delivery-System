@@ -7,6 +7,7 @@ import { useBrowseLocation } from "@/components/BrowseLocationProvider";
 import { useCart } from "@/components/CartProvider";
 import { LocationPicker } from "@/components/LocationPicker";
 import { LocationMap } from "@/components/LocationMap";
+import { RestaurantCard } from "@/components/RestaurantCard";
 import { StarRatingDisplay } from "@/components/StarRatingDisplay";
 import { useSlowLoadNotice } from "@/hooks/useSlowLoadNotice";
 import { formatCurrency, getRestaurants } from "@/lib/api";
@@ -20,6 +21,7 @@ export default function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [showPicker, setShowPicker] = useState(false);
   const [selectedCuisine, setSelectedCuisine] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const showSlowLoadNotice = useSlowLoadNotice(isLoading);
 
   useEffect(() => {
@@ -41,7 +43,15 @@ export default function HomePage() {
   const firstRestaurant = restaurants[0];
   const heroImage = firstRestaurant?.featuredItems?.find((item) => item.imageUrl)?.imageUrl;
   const cuisines = Array.from(new Set(restaurants.map((restaurant) => restaurant.cuisine).filter(Boolean)));
-  const visibleRestaurants = selectedCuisine === "All" ? restaurants : restaurants.filter((restaurant) => restaurant.cuisine === selectedCuisine);
+  const normalizedSearch = searchQuery.trim().toLocaleLowerCase();
+  const visibleRestaurants = restaurants.filter((restaurant) => {
+    const matchesCuisine = selectedCuisine === "All" || restaurant.cuisine === selectedCuisine;
+    const searchable = [restaurant.name, restaurant.brandName, restaurant.description, restaurant.cuisine, restaurant.city, restaurant.address, ...(restaurant.featuredItems ?? []).map((item) => item.name)]
+      .filter(Boolean)
+      .join(" ")
+      .toLocaleLowerCase();
+    return matchesCuisine && (!normalizedSearch || searchable.includes(normalizedSearch));
+  });
 
   return (
     <main className="pb-28">
@@ -68,6 +78,15 @@ export default function HomePage() {
         {["All", ...cuisines].map((cuisine) => <button key={cuisine} type="button" aria-pressed={selectedCuisine === cuisine} onClick={() => setSelectedCuisine(cuisine)} className={`min-h-12 shrink-0 rounded-full border px-5 text-base font-semibold ${selectedCuisine === cuisine ? "border-ember bg-ember text-white" : "border-line/15 bg-white text-ink hover:bg-cream"}`}>{cuisine === "All" ? "All kitchens" : cuisine}</button>)}
         <a href="#coverage-map" className="inline-flex min-h-12 shrink-0 items-center rounded-full border border-line/15 bg-white px-5 text-base font-semibold text-ink hover:bg-cream">Map</a>
         <Link href="/checkout" className="inline-flex min-h-12 shrink-0 items-center rounded-full border border-line/15 bg-white px-5 text-base font-semibold text-ink hover:bg-cream">Cart{cartReady ? ` · ${itemCount}` : ""}</Link>
+      </section>
+
+      <section className="app-shell max-w-[1440px] mt-4" aria-label="Search nearby food">
+        <label className="surface-panel flex min-h-14 items-center gap-3 px-4 py-2 sm:max-w-2xl">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0 text-muted"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <span className="sr-only">Search dishes, restaurants, or cuisine</span>
+          <input value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} type="search" placeholder="Search dishes, restaurants, or cuisine" className="min-w-0 flex-1 border-0 bg-transparent px-0 text-base shadow-none focus:border-0 focus:outline-none focus:ring-0" />
+          {searchQuery ? <button type="button" onClick={() => setSearchQuery("")} className="secondary-action min-h-10 px-3 py-1 text-base">Clear</button> : null}
+        </label>
       </section>
 
       <section id="marketplace" className="app-shell max-w-[1440px] scroll-mt-24 pt-8 sm:pt-12">
@@ -99,11 +118,11 @@ export default function HomePage() {
         <div id="coverage-map" className="scroll-mt-24">
           {isLoading ? <div className="surface-panel p-5 text-base text-ink/75">Loading nearby restaurants…{showSlowLoadNotice ? <p className="mt-2">Still waiting for the restaurant list.</p> : null}</div> : error ? <div role="alert" className="surface-panel p-5 text-base text-red-800">{error}</div> : (
             <>
-              {visibleRestaurants.some((restaurant) => restaurant.featuredItems?.length) ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{visibleRestaurants.flatMap((restaurant) => (restaurant.featuredItems ?? []).map((item) => <article key={`${restaurant.id}-${item.id}`} className="surface-panel flex min-w-0 flex-col overflow-hidden rounded-xl">
+              {visibleRestaurants.some((restaurant) => restaurant.featuredItems?.length) ? <><h3 className="mb-4 mt-2 text-2xl font-bold text-ink">Nearby dishes</h3><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{visibleRestaurants.flatMap((restaurant) => (restaurant.featuredItems ?? []).map((item) => <article key={`${restaurant.id}-${item.id}`} className="surface-panel flex min-w-0 flex-col overflow-hidden rounded-xl">
                 <Link href={`/restaurants/${restaurant.id}/menu/${item.id}`} aria-label={`View ${item.name} details`} className="group block"><div className="aspect-[4/3] overflow-hidden bg-cream">{item.imageUrl ? <img src={item.imageUrl} alt={item.name} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" /> : <div className="grid h-full place-items-center px-4 text-center text-base text-ink/70">Photo unavailable</div>}</div></Link>
                 <div className="p-4 pb-0"><div className="flex items-center justify-between gap-2"><Link href={`/restaurants/${restaurant.id}`} className="truncate text-sm font-semibold text-olive underline-offset-4 hover:underline">{restaurant.name}</Link><StarRatingDisplay rating={restaurant.averageRating} showValue className="shrink-0 rounded-full bg-citrus/20 px-2 py-1 text-sm font-medium text-ink" /></div><p className="mt-2 line-clamp-2 min-h-12 text-sm leading-5 text-ink/75">{restaurant.description}</p><Link href={`/restaurants/${restaurant.id}/menu/${item.id}`} className="mt-2 block"><h3 className="line-clamp-2 min-h-12 text-lg font-bold leading-6 text-ink">{item.name}</h3></Link><p className="mt-2 text-lg font-bold text-ink">{formatCurrency(item.price)}</p><p className="mt-2 text-sm text-ink/75">{restaurant.distanceKm?.toFixed(1) ?? "Nearby"} km · {formatCurrency(restaurant.estimatedDeliveryFee ?? 0)} delivery</p></div>
                 <div className="mt-auto p-4 pt-3"><button type="button" onClick={() => addItem({ menuItemId:item.id, restaurantId:restaurant.id, restaurantName:restaurant.name, itemName:item.name, price:item.price, imageUrl:item.imageUrl })} className="primary-action w-full">{getQuantity(item.id) > 0 ? `Add more (${getQuantity(item.id)})` : "Add to cart"}</button></div>
-              </article>))}</div> : <div className="surface-panel p-5 text-base text-ink/75">{restaurants.length ? "No menu items are available for this cuisine yet." : "No restaurants are available for this area yet. Try another nearby location or check back soon."}</div>}
+              </article>))}</div></> : <div className="surface-panel p-5 text-base text-ink/75">{normalizedSearch ? `No nearby dishes or restaurants match “${searchQuery.trim()}”.` : restaurants.length ? "No menu items are available for this cuisine yet." : "No restaurants are available for this area yet. Try another nearby location or check back soon."}</div>}
               <details className="surface-panel mt-5 overflow-hidden">
                 <summary className="min-h-14 cursor-pointer px-5 py-4 text-base font-semibold text-ink focus-visible:outline-offset-[-3px]">View nearby kitchens on the map</summary>
                 <div className="px-4 pb-4"><LocationMap restaurants={restaurants.map((restaurant) => ({ id: String(restaurant.id), label: restaurant.name, address: restaurant.address, latitude: restaurant.latitude, longitude: restaurant.longitude, distanceKm: restaurant.distanceKm, estimatedDeliveryFee: restaurant.estimatedDeliveryFee }))} deliveryPoint={{ id: "browse-location", label: "Your selected location", address: location.address, latitude: location.latitude, longitude: location.longitude }} /></div>
@@ -121,6 +140,14 @@ export default function HomePage() {
           </div>
         </aside>
         </div>
+
+        {!isLoading && !error ? <section aria-labelledby="nearby-restaurants-heading" className="mt-10">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div><p className="eyebrow">Explore kitchens</p><h2 id="nearby-restaurants-heading" className="mt-2 text-3xl font-bold text-ink">Nearby restaurants</h2></div>
+            <a href="#coverage-map" className="secondary-action">View map</a>
+          </div>
+          {visibleRestaurants.length ? <div className="grid gap-5 lg:grid-cols-2">{visibleRestaurants.map((restaurant) => <RestaurantCard key={restaurant.id} restaurant={restaurant} />)}</div> : <div className="surface-panel p-5 text-base text-ink/75">No restaurants match this search. Clear the search or choose another cuisine.</div>}
+        </section> : null}
       </section>
 
       <section className="app-shell max-w-[1440px] pt-12 sm:pt-16">
@@ -131,7 +158,7 @@ export default function HomePage() {
         </ol>
       </section>
 
-      {cartReady && itemCount > 0 ? <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/15 bg-surface/98 p-3 shadow-[0_-4px_18px_rgba(59,36,22,.10)] xl:hidden"><div className="app-shell flex items-center justify-between gap-3"><div><p className="text-sm text-ink/75">{itemCount} item{itemCount === 1 ? "" : "s"}</p><p className="text-lg font-bold text-ink">{formatCurrency(subtotal)}</p></div><Link href="/checkout" className="primary-action min-h-12 flex-1 sm:flex-none">View cart</Link><button type="button" onClick={clearCart} className="secondary-action min-h-12 px-3 sm:px-5">Clear</button></div></div> : null}
+      {cartReady && itemCount > 0 ? <div className="fixed inset-x-0 bottom-16 z-30 border-t border-line/15 bg-surface/98 p-3 shadow-[0_-4px_18px_rgba(59,36,22,.10)] md:bottom-0 xl:hidden"><div className="app-shell flex items-center justify-between gap-3"><div><p className="text-sm text-ink/75">{itemCount} item{itemCount === 1 ? "" : "s"}</p><p className="text-lg font-bold text-ink">{formatCurrency(subtotal)}</p></div><Link href="/checkout" className="primary-action min-h-12 flex-1 sm:flex-none">View cart</Link><button type="button" onClick={clearCart} className="secondary-action min-h-12 px-3 sm:px-5">Clear</button></div></div> : null}
     </main>
   );
 }

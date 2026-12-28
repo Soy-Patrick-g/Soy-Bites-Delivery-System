@@ -134,7 +134,7 @@ export function MenuItemDetailClient({ restaurantId, menuItemId }: { restaurantI
         </div>
       </article>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/15 bg-surface p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(59,36,22,.10)] lg:hidden">
+      <div className="fixed inset-x-0 bottom-16 z-40 border-t border-line/15 bg-surface p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(59,36,22,.10)] md:bottom-0 lg:hidden">
         <div className="app-shell flex items-center gap-3">
           <div className="min-w-0 flex-1 sm:flex-none sm:min-w-36">
             <p className="text-sm text-ink/75">{quantity} × {formatCurrency(menuItem.price)}</p>

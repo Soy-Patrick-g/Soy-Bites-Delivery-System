@@ -58,6 +58,7 @@ export type RestaurantSummary = {
   latitude: number;
   longitude: number;
   averageRating: number;
+  reviewCount: number;
   distanceKm?: number | null;
   estimatedDeliveryFee?: number | null;
   featuredItems?: RestaurantPreviewItem[];

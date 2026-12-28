@@ -27,6 +27,7 @@ import com.foodhub.platform.repository.AppUserRepository;
 import com.foodhub.platform.repository.MenuItemRepository;
 import com.foodhub.platform.repository.OrderRepository;
 import com.foodhub.platform.repository.RestaurantRepository;
+import com.foodhub.platform.repository.ReviewRepository;
 import java.util.List;
 import java.util.Locale;
 import org.springframework.http.HttpStatus;
@@ -42,6 +43,7 @@ public class OwnerPortalService {
     private final AppUserRepository appUserRepository;
     private final MenuItemRepository menuItemRepository;
     private final RestaurantRepository restaurantRepository;
+    private final ReviewRepository reviewRepository;
     private final OrderRepository orderRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
@@ -56,6 +58,7 @@ public class OwnerPortalService {
     public OwnerPortalService(AppUserRepository appUserRepository,
                               MenuItemRepository menuItemRepository,
                               RestaurantRepository restaurantRepository,
+                              ReviewRepository reviewRepository,
                               OrderRepository orderRepository,
                               PasswordEncoder passwordEncoder,
                               JwtService jwtService,
@@ -69,6 +72,7 @@ public class OwnerPortalService {
         this.appUserRepository = appUserRepository;
         this.menuItemRepository = menuItemRepository;
         this.restaurantRepository = restaurantRepository;
+        this.reviewRepository = reviewRepository;
         this.orderRepository = orderRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
@@ -338,6 +342,7 @@ public class OwnerPortalService {
                 restaurant.getLatitude(),
                 restaurant.getLongitude(),
                 restaurant.getAverageRating(),
+                reviewRepository.countByRestaurantId(restaurant.getId()),
                 distanceKm,
                 distanceKm == null ? null : geoService.calculateDeliveryFee(distanceKm),
                 menuItemRepository.findTop3ByRestaurantIdAndAvailableTrueOrderByIdDesc(restaurant.getId()).stream()

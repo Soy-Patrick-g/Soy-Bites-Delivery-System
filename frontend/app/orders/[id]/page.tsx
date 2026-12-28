@@ -2,10 +2,13 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { CompletedOrderSpotlight } from "@/components/CompletedOrderSpotlight";
 import Link from "next/link";
+import { Avatar } from "@/components/Avatar";
 import { LocationMap } from "@/components/LocationMap";
 import { OrderReviewPanel } from "@/components/OrderReviewPanel";
+import { StatusBadge, StatusTone } from "@/components/StatusBadge";
 import { StatusTimeline } from "@/components/StatusTimeline";
 import { formatCurrency, getOrder } from "@/lib/api";
+import { formatPaymentStatus } from "@/lib/order-display";
 
 type OrderPageProps = {
   params: Promise<{ id: string }>;
@@ -21,10 +24,11 @@ export default async function OrderPage({ params }: OrderPageProps) {
   }
 
   const order = await getOrder(id, token);
+  const paymentTone: StatusTone = order.paymentStatus === "PAID" ? "success" : order.paymentStatus === "FAILED" ? "error" : "warning";
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
-      <div className="rounded-[36px] bg-ink p-8 text-cream shadow-soft">
+      <div className="rounded-xl bg-ink p-8 text-cream shadow-soft">
         <p className="text-sm uppercase tracking-[0.22em] text-cream/60">Order tracking</p>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -39,7 +43,7 @@ export default async function OrderPage({ params }: OrderPageProps) {
             ) : null}
           </div>
           <div className="flex flex-wrap gap-3">
-            <div className="rounded-3xl bg-white/8 px-5 py-4">
+            <div className="rounded-xl bg-white/8 px-5 py-4">
               <p className="text-sm text-cream/60">Payment reference</p>
               <p className="mt-2 font-medium">{order.paymentReference}</p>
             </div>
@@ -65,7 +69,7 @@ export default async function OrderPage({ params }: OrderPageProps) {
         <StatusTimeline current={order.status} fulfillmentType={order.fulfillmentType} />
       </section>
 
-      {order.fulfillmentType === "DELIVERY" ? <section className="mt-8 rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
+      {order.fulfillmentType === "DELIVERY" ? <section className="mt-8 rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-olive">Delivery map</p>
@@ -94,14 +98,14 @@ export default async function OrderPage({ params }: OrderPageProps) {
             longitude: order.deliveryLongitude
           }}
         />
-      </section> : <section className="mt-8 rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-olive">Pickup location</p><h2 className="mt-2 text-2xl font-semibold text-ink">{order.restaurantName}</h2><p className="mt-2 text-base text-ink/80">{order.deliveryAddress}</p><p className="mt-3 text-base text-ink/75">Collect this order from the restaurant when its status is Ready for pickup.</p></section>}
+      </section> : <section className="mt-8 rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-olive">Pickup location</p><h2 className="mt-2 text-2xl font-semibold text-ink">{order.restaurantName}</h2><p className="mt-2 text-base text-ink/80">{order.deliveryAddress}</p><p className="mt-3 text-base text-ink/75">Collect this order from the restaurant when its status is Ready for pickup.</p></section>}
 
       <section className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
-        <div className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
+        <div className="rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
           <h2 className="text-2xl font-semibold text-ink">Items in this order</h2>
           <div className="mt-6 space-y-4">
             {order.items.map((item) => (
-              <div key={item.id} className="flex flex-col gap-3 rounded-2xl bg-cream px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div key={item.id} className="flex flex-col gap-3 rounded-xl bg-cream px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-semibold text-ink">{item.name}</p>
                   <p className="text-sm text-ink/65">Qty {item.quantity}</p>
@@ -112,7 +116,7 @@ export default async function OrderPage({ params }: OrderPageProps) {
           </div>
         </div>
 
-        <aside className="rounded-[32px] border border-ink/10 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
+        <aside className="rounded-xl border border-ink/10 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
           <h2 className="text-2xl font-semibold text-ink">Order totals</h2>
           <div className="mt-6 space-y-3 text-sm">
             <div className="flex justify-between">
@@ -128,15 +132,20 @@ export default async function OrderPage({ params }: OrderPageProps) {
               <span>{formatCurrency(order.total)}</span>
             </div>
           </div>
-          <div className="mt-6 rounded-2xl bg-cream px-4 py-4 text-sm text-ink/70">
-            <p className="font-semibold text-ink">{order.fulfillmentType === "PICKUP" ? "Pickup" : "Delivery rider"}</p>
-            <p className="mt-2">{order.fulfillmentType === "PICKUP"
-              ? "Collect this order at the restaurant when its status is Ready for pickup."
-              : order.deliveryPersonName
-                ? `${order.deliveryPersonName}${order.deliveryPersonEmail ? ` (${order.deliveryPersonEmail})` : ""}`
-                : "A rider will appear here once the order has been claimed for delivery."}</p>
+          <div className="mt-6 rounded-xl bg-cream px-4 py-4 text-base text-ink/70">
+            <p className="font-semibold text-ink">Payment status</p>
+            <div className="mt-3"><StatusBadge tone={paymentTone}>{formatPaymentStatus(order.paymentStatus)}</StatusBadge></div>
           </div>
-          <p className="mt-6 rounded-2xl bg-olive/10 px-4 py-3 text-sm text-olive">
+          <div className="mt-4 rounded-xl bg-cream px-4 py-4 text-base text-ink/70">
+            <p className="font-semibold text-ink">{order.fulfillmentType === "PICKUP" ? "Pickup" : "Delivery rider"}</p>
+            {order.fulfillmentType === "PICKUP" ? <p className="mt-2">Collect this order at the restaurant when its status is Ready for pickup.</p> : order.deliveryPersonName ? (
+              <div className="mt-3 flex items-center gap-3">
+                <Avatar name={order.deliveryPersonName} src={order.deliveryPersonProfileImageUrl} className="h-12 w-12 border border-line" />
+                <div><p className="font-semibold text-ink">{order.deliveryPersonName}</p><p className="mt-1">{order.deliveryPersonVehicleType || "Vehicle details unavailable"}</p></div>
+              </div>
+            ) : <p className="mt-2">A rider’s photo and vehicle details will appear here after an assignment.</p>}
+          </div>
+          <p className="mt-6 rounded-xl bg-olive/10 px-4 py-3 text-sm text-olive">
             {order.fulfillmentType === "PICKUP" ? "This page follows your order through preparation and pickup." : "This page will update as your order moves through preparation and delivery."}
           </p>
         </aside>
