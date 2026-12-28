@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Order } from "@/lib/types";
 import { formatCurrency } from "@/lib/api";
 import { formatOrderStatus } from "@/lib/order-display";
+import { StatusBadge } from "@/components/StatusBadge";
 
 export function EmptyCartState() {
   return (
@@ -85,7 +86,7 @@ export function PaymentFailedState({ order, message }: { order?: Order | null; m
 export function PaymentPendingState({ order, onRetry }: { order: Order; onRetry: () => void }) {
   return (
     <section className="mx-auto grid max-w-5xl gap-8 rounded-xl border border-line/10 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center lg:p-10">
-      <div><p className="text-sm font-bold uppercase tracking-[0.14em] text-ink/75">Payment pending</p><h2 className="mt-2 text-3xl font-bold text-ink">We’re still checking</h2><p className="mt-3 max-w-xl text-base leading-7 text-ink/80">Payment has not been confirmed yet. Check again before placing another order.</p></div>
+      <div><StatusBadge tone="warning">Payment pending</StatusBadge><h2 className="mt-3 text-3xl font-bold text-ink">We’re still checking</h2><p className="mt-3 max-w-xl text-base leading-7 text-ink/80">Payment has not been confirmed yet. Check again before placing another order.</p></div>
       <div className="rounded-xl bg-cream p-5 lg:p-6"><div className="rounded-xl border border-line/10 bg-white p-4"><p className="text-base text-ink/75">Order #{order.id} · {order.restaurantName}</p><p className="mt-1 text-xl font-bold text-ink">{formatCurrency(order.total)}</p></div><div className="mt-5 grid gap-2"><button type="button" onClick={onRetry} className="primary-action w-full">Check payment again</button><Link href={`/orders/${order.id}`} className="secondary-action w-full">View order</Link></div></div>
     </section>
   );
@@ -94,7 +95,8 @@ export function PaymentPendingState({ order, onRetry }: { order: Order; onRetry:
 export function PaymentVerificationIssueState({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <section className="mx-auto max-w-xl rounded-xl border border-line/10 bg-white p-6 shadow-sm sm:p-8">
-      <h2 className="text-3xl font-bold text-ink">We couldn’t confirm payment</h2>
+      <StatusBadge tone="warning">Payment confirmation pending</StatusBadge>
+      <h2 className="mt-3 text-3xl font-bold text-ink">We couldn’t confirm payment</h2>
       <p className="mt-3 text-base leading-7 text-ink/80">{message}</p>
       <div className="mt-6 grid gap-2"><button type="button" onClick={onRetry} className="primary-action w-full">Check again</button><Link href="/checkout" className="secondary-action w-full">Return to cart</Link></div>
     </section>
@@ -111,7 +113,8 @@ export function OrderConfirmedState({ order }: { order: Order }) {
         <p className="mt-3 max-w-xl text-base leading-7 text-ink/80">{order.fulfillmentType === "PICKUP" ? `${order.restaurantName} is preparing your order for pickup.` : `${order.restaurantName} is preparing your order for delivery.`}</p>
       </div>
       <div className="rounded-xl bg-cream p-5 lg:p-6">
-        <p className="text-base text-ink/75">Order #{order.id} · {formatOrderStatus(order.status)}</p>
+        <p className="text-base text-ink/75">Order #{order.id}</p>
+        <div className="mt-2"><StatusBadge tone={order.status === "DELIVERED" || order.status === "PICKED_UP" ? "success" : order.status === "OUT_FOR_DELIVERY" || order.status === "READY_FOR_PICKUP" ? "info" : "warning"}>{formatOrderStatus(order.status)}</StatusBadge></div>
         <p className="mt-1 text-2xl font-bold text-ink">{formatCurrency(order.total)}</p>
         <p className="mt-3 text-base leading-6 text-ink/80">{order.fulfillmentType === "PICKUP" ? `Pickup at ${order.deliveryAddress}` : `Deliver to ${order.deliveryAddress}`}</p>
         <div className="mt-5 grid gap-2">

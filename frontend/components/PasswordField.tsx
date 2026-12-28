@@ -15,7 +15,7 @@ export function PasswordField({ label, value, onChange, className }: PasswordFie
   return (
     <label className={`block ${className ?? ""}`}>
       <span className="mb-2 block text-sm font-medium text-ink/70">{label}</span>
-      <div className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-cream px-4 py-3">
+      <div className="flex items-center gap-2 rounded-xl border border-ink/10 bg-cream px-4 py-3">
         <input
           type={isVisible ? "text" : "password"}
           value={value}

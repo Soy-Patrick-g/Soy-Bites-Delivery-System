@@ -35,7 +35,7 @@ export default function ForgotPasswordPage() {
       title="Reset access without creating a new account"
       description={`Enter the email address tied to your ${APP_NAME} account and we&apos;ll prepare a password reset link.`}
       leftContent={
-        <div className="rounded-[28px] border border-white/10 bg-white/6 p-5 text-sm">
+        <div className="rounded-xl border border-white/10 bg-white/6 p-5 text-sm">
           <p className="font-semibold uppercase tracking-[0.18em] text-citrus">How it works</p>
           <p className="mt-3 leading-7 text-cream/72">
             We&apos;ll help you reset your password securely so you can get back into your account as quickly as possible.
@@ -50,18 +50,18 @@ export default function ForgotPasswordPage() {
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+                className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
                 placeholder="you@example.com"
                 required
               />
             </label>
 
             {error ? (
-              <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+              <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
             ) : null}
 
             {successMessage ? (
-              <div className="space-y-3 rounded-2xl bg-olive/10 px-4 py-4 text-sm text-ink">
+              <div className="space-y-3 rounded-xl bg-olive/10 px-4 py-4 text-sm text-ink">
                 <p>{successMessage}</p>
                 <p>Check your email for a 5-character reset code, then continue below.</p>
                 {previewResetUrl ? (

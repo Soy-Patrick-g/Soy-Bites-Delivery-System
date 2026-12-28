@@ -142,7 +142,7 @@ export function AccountSettingsClient({
             <input
               value={fullName}
               onChange={(event) => setFullName(event.target.value)}
-              className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+              className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
               required
             />
           </label>
@@ -152,12 +152,12 @@ export function AccountSettingsClient({
             <input
               value={session.email}
               readOnly
-              className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink/60 outline-none"
+              className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink/60 outline-none"
             />
           </label>
 
-          {error ? <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
-          {success ? <p className="rounded-2xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700">{success}</p> : null}
+          {error ? <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+          {success ? <p className="rounded-xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700">{success}</p> : null}
 
           <div className="flex flex-wrap gap-3">
             <button type="submit" disabled={isSubmitting} className="primary-action disabled:opacity-60">

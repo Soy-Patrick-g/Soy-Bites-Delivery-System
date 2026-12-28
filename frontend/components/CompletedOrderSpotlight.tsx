@@ -28,7 +28,7 @@ export function CompletedOrderSpotlight({ order }: { order: Order }) {
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-        <article className="rounded-[28px] bg-cream px-5 py-5">
+        <article className="rounded-xl bg-cream px-5 py-5">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-olive">Delivered by</p>
           <div className="mt-4 flex items-center gap-4">
             <Avatar
@@ -49,18 +49,18 @@ export function CompletedOrderSpotlight({ order }: { order: Order }) {
             </div>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-white px-4 py-3">
+            <div className="rounded-xl bg-white px-4 py-3">
               <p className="text-xs uppercase tracking-[0.14em] text-olive">Role</p>
               <p className="mt-2 text-sm font-semibold text-ink">Delivery partner</p>
             </div>
-            <div className="rounded-2xl bg-white px-4 py-3">
+            <div className="rounded-xl bg-white px-4 py-3">
               <p className="text-xs uppercase tracking-[0.14em] text-olive">Completed deliveries</p>
               <p className="mt-2 text-sm font-semibold text-ink">{order.deliveryPersonCompletedDeliveries ?? 0}</p>
             </div>
           </div>
         </article>
 
-        <article className="rounded-[28px] bg-cream px-5 py-5">
+        <article className="rounded-xl bg-cream px-5 py-5">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-olive">Restaurant snapshot</p>
           <h3 className="mt-4 text-xl font-semibold text-ink">{order.restaurantName}</h3>
           <div className="mt-4 flex items-center gap-3">

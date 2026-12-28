@@ -33,7 +33,7 @@ const DynamicLocationMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="overflow-hidden rounded-[28px] border border-ink/10 bg-cream/60">
+      <div className="overflow-hidden rounded-xl border border-ink/10 bg-cream/60">
         <div className="flex h-[360px] items-center justify-center px-6 text-sm text-ink/60">
           Loading map...
         </div>

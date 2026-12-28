@@ -96,7 +96,7 @@ export default function ResetPasswordPage() {
       title="Enter your reset code and choose a new password"
       description="Use the 5-character code from your email. Once your password is updated, any older sessions are signed out."
       leftContent={
-        <div className="rounded-[28px] border border-white/10 bg-white/6 p-5 text-sm">
+        <div className="rounded-xl border border-white/10 bg-white/6 p-5 text-sm">
           <p className="font-semibold uppercase tracking-[0.18em] text-citrus">
             {isTokenVerified ? "Choose a new password" : "Verify your code"}
           </p>
@@ -111,7 +111,7 @@ export default function ResetPasswordPage() {
     >
       {isTokenVerified ? (
         <form className="space-y-5" onSubmit={handleSubmit}>
-          <div className="rounded-2xl bg-olive/10 px-4 py-3 text-sm text-ink">
+          <div className="rounded-xl bg-olive/10 px-4 py-3 text-sm text-ink">
             {verificationMessage ?? "Code verified. You can now set a new password."}
           </div>
 
@@ -120,7 +120,7 @@ export default function ResetPasswordPage() {
             <input
               value={token}
               readOnly
-              className="w-full rounded-2xl border border-ink/10 bg-stone-100 px-4 py-3 text-sm uppercase tracking-[0.28em] text-ink outline-none"
+              className="w-full rounded-xl border border-ink/10 bg-stone-100 px-4 py-3 text-sm uppercase tracking-[0.28em] text-ink outline-none"
             />
           </label>
 
@@ -128,11 +128,11 @@ export default function ResetPasswordPage() {
           <PasswordField label="Confirm new password" value={confirmPassword} onChange={setConfirmPassword} />
 
           {error ? (
-            <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+            <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
           ) : null}
 
           {successMessage ? (
-            <p className="rounded-2xl bg-olive/10 px-4 py-3 text-sm text-ink">{successMessage}</p>
+            <p className="rounded-xl bg-olive/10 px-4 py-3 text-sm text-ink">{successMessage}</p>
           ) : null}
 
           <button
@@ -168,7 +168,7 @@ export default function ResetPasswordPage() {
                 setError(null);
                 setVerificationMessage(null);
               }}
-              className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+              className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
               placeholder="Enter the 5-character code"
               autoCapitalize="characters"
               autoCorrect="off"
@@ -179,7 +179,7 @@ export default function ResetPasswordPage() {
           </label>
 
           {error ? (
-            <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+            <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
           ) : null}
 
           <button

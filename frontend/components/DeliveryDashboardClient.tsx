@@ -8,6 +8,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { LocationMap } from "@/components/LocationMap";
 import type { MapRouteLine, MapStop } from "@/components/LocationMap";
 import { RouteLoader } from "@/components/RouteLoader";
+import { StatusBadge } from "@/components/StatusBadge";
 import { useSlowLoadNotice } from "@/hooks/useSlowLoadNotice";
 import { claimDeliveryOrder, completeDeliveryOrder, formatCurrency, getDeliveryDashboard, unclaimDeliveryOrder, updateDeliveryLocation } from "@/lib/api";
 import { getDrivingRoute } from "@/lib/location";
@@ -326,7 +327,7 @@ export function DeliveryDashboardClient() {
   if (error && !dashboard) {
     return (
       <Shell>
-        <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
       </Shell>
     );
   }
@@ -334,7 +335,7 @@ export function DeliveryDashboardClient() {
   if (!dashboard) {
     return (
       <Shell>
-        <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/70">
+        <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/70">
           The rider dashboard is not available right now. Please refresh and try again.
         </p>
       </Shell>
@@ -346,10 +347,10 @@ export function DeliveryDashboardClient() {
 
   return (
     <Shell>
-      {error ? <p className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="mb-6 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
 
       <section className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[32px] bg-ink p-5 text-cream shadow-soft sm:p-6 lg:p-8">
+        <div className="rounded-xl bg-ink p-5 text-cream shadow-soft sm:p-6 lg:p-8">
           <p className="text-sm uppercase tracking-[0.18em] text-citrus">Rider profile</p>
           <div className="mt-4 flex items-center gap-4">
             <Avatar
@@ -367,17 +368,17 @@ export function DeliveryDashboardClient() {
           </Link>
 
           <div className="mt-8 grid gap-4">
-            <article className="rounded-3xl bg-white/8 p-5">
+            <article className="rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Available routes</p>
               <h3 className="mt-2 text-3xl font-semibold">{availableRoutes.length}</h3>
               <p className="mt-3 text-sm text-cream/68">Pickup routes that are fully ready and waiting for one rider claim.</p>
             </article>
-            <article className="rounded-3xl bg-white/8 p-5">
+            <article className="rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Active drop-offs</p>
               <h3 className="mt-2 text-3xl font-semibold">{activeRoutes.length}</h3>
               <p className="mt-3 text-sm text-cream/68">Routes currently assigned to you and still on the road.</p>
             </article>
-            <article className="rounded-3xl bg-white/8 p-5">
+            <article className="rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Road ETA</p>
               <h3 className="mt-2 text-3xl font-semibold">
                 {routeEtaMinutes != null ? `${Math.max(1, Math.round(routeEtaMinutes))} min` : "--"}
@@ -393,7 +394,7 @@ export function DeliveryDashboardClient() {
           <div className="mt-8">
             <p className="mb-3 text-xs uppercase tracking-[0.16em] text-citrus">Map view</p>
             {locationTrackingError ? (
-              <p className="mb-3 rounded-2xl bg-white/8 px-4 py-3 text-sm text-cream/78">{locationTrackingError}</p>
+              <p className="mb-3 rounded-xl bg-white/8 px-4 py-3 text-sm text-cream/78">{locationTrackingError}</p>
             ) : null}
             <LocationMap
               restaurants={routeRestaurants}
@@ -405,7 +406,7 @@ export function DeliveryDashboardClient() {
           </div>
         </div>
 
-        <div className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
+        <div className="rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm uppercase tracking-[0.18em] text-olive">Available routes</p>
@@ -419,35 +420,35 @@ export function DeliveryDashboardClient() {
           <section className="mt-6">
             <p className="text-xs uppercase tracking-[0.16em] text-olive">Your earnings</p>
             <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-              <article className="min-w-0 rounded-3xl bg-cream px-4 py-4">
+              <article className="min-w-0 rounded-xl bg-cream px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-olive">Total earned</p>
                 <p className="mt-2 break-words text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-tight text-ink">{formatCurrency(earnings.totalEarnings)}</p>
               </article>
-              <article className="min-w-0 rounded-3xl bg-cream px-4 py-4">
+              <article className="min-w-0 rounded-xl bg-cream px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-olive">Pending payout</p>
                 <p className="mt-2 break-words text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-tight text-ink">{formatCurrency(earnings.pendingEarnings)}</p>
               </article>
-              <article className="min-w-0 rounded-3xl bg-cream px-4 py-4">
+              <article className="min-w-0 rounded-xl bg-cream px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-olive">Paid out</p>
                 <p className="mt-2 break-words text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-tight text-ink">{formatCurrency(earnings.paidEarnings)}</p>
               </article>
-              <article className="min-w-0 rounded-3xl bg-cream px-4 py-4">
+              <article className="min-w-0 rounded-xl bg-cream px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-olive">Completed deliveries</p>
                 <p className="mt-2 break-words text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-tight text-ink">{earnings.completedDeliveries}</p>
               </article>
-              <article className="min-w-0 rounded-3xl bg-cream px-4 py-4">
+              <article className="min-w-0 rounded-xl bg-cream px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-olive">Wallet balance</p>
                 <p className="mt-2 break-words text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-tight text-ink">{formatCurrency(dashboard.walletBalance)}</p>
               </article>
-              <article className="min-w-0 rounded-3xl bg-cream px-4 py-4">
+              <article className="min-w-0 rounded-xl bg-cream px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-olive">Reserved balance</p>
                 <p className="mt-2 break-words text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-tight text-ink">{formatCurrency(dashboard.reservedBalance)}</p>
               </article>
-              <article className="min-w-0 rounded-3xl bg-cream px-4 py-4">
+              <article className="min-w-0 rounded-xl bg-cream px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-olive">Available balance</p>
                 <p className="mt-2 break-words text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-tight text-ink">{formatCurrency(dashboard.availableBalance)}</p>
               </article>
-              <article className="min-w-0 rounded-3xl bg-cream px-4 py-4">
+              <article className="min-w-0 rounded-xl bg-cream px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-olive">Withdrawn total</p>
                 <p className="mt-2 break-words text-[clamp(1.4rem,2.2vw,2rem)] font-semibold leading-tight text-ink">{formatCurrency(dashboard.withdrawnTotal)}</p>
               </article>
@@ -468,7 +469,7 @@ export function DeliveryDashboardClient() {
                   />
                 ))
               ) : (
-                <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/65">
+                <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/65">
                   No unclaimed delivery routes right now.
                 </p>
               )}
@@ -504,7 +505,7 @@ export function DeliveryDashboardClient() {
                   />
                 ))
               ) : (
-                <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/65">
+                <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/65">
                   You have no active deliveries at the moment.
                 </p>
               )}
@@ -519,7 +520,7 @@ export function DeliveryDashboardClient() {
                   <DeliveryCard key={route.key} route={route} busy={false} actionLabel="Delivered" />
                 ))
               ) : (
-                <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/65">
+                <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/65">
                   Completed deliveries will appear here after you finish them.
                 </p>
               )}
@@ -531,7 +532,7 @@ export function DeliveryDashboardClient() {
             <div className="mt-3 space-y-3">
               {commissions.length ? (
                 commissions.map((commission) => (
-                  <article key={commission.id} className="rounded-3xl bg-cream px-4 py-4">
+                  <article key={commission.id} className="rounded-xl bg-cream px-4 py-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <p className="text-sm font-semibold text-ink">Delivery #{commission.orderId}</p>
@@ -544,11 +545,11 @@ export function DeliveryDashboardClient() {
                       </span>
                     </div>
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                      <div className="rounded-2xl bg-white px-4 py-3">
+                      <div className="rounded-xl bg-white px-4 py-3">
                         <p className="text-xs uppercase tracking-[0.14em] text-olive">Delivery fee</p>
                         <p className="mt-2 text-lg font-semibold text-ink">{formatCurrency(commission.deliveryFee)}</p>
                       </div>
-                      <div className="rounded-2xl bg-white px-4 py-3">
+                      <div className="rounded-xl bg-white px-4 py-3">
                         <p className="text-xs uppercase tracking-[0.14em] text-olive">Your commission</p>
                         <p className="mt-2 text-lg font-semibold text-ink">{formatCurrency(commission.commissionAmount)}</p>
                       </div>
@@ -556,7 +557,7 @@ export function DeliveryDashboardClient() {
                   </article>
                 ))
               ) : (
-                <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/65">
+                <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/65">
                   Your completed delivery commissions will appear here after your first successful drop-off.
                 </p>
               )}
@@ -582,7 +583,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function GateCard(props: { title: string; body: string; href: string; action: string }) {
   return (
-    <div className="rounded-[32px] border border-ink/10 bg-white/90 p-6 shadow-soft sm:p-8">
+    <div className="rounded-xl border border-ink/10 bg-white/90 p-6 shadow-soft sm:p-8">
       <h2 className="text-2xl font-semibold text-ink">{props.title}</h2>
       <p className="mt-4 max-w-xl text-sm leading-7 text-ink/70">{props.body}</p>
       <Link href={props.href} className="mt-6 inline-flex rounded-full bg-ember px-6 py-3 text-sm font-semibold text-white">
@@ -606,7 +607,7 @@ function DeliveryCard(props: {
   const totalItems = props.route.orders.reduce((sum, current) => sum + current.items.reduce((itemSum, item) => itemSum + item.quantity, 0), 0);
 
   return (
-    <article className="rounded-[28px] border border-ink/10 bg-cream px-5 py-5">
+    <article className="rounded-xl border border-ink/10 bg-cream px-5 py-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-olive">
@@ -623,8 +624,10 @@ function DeliveryCard(props: {
           <p className="mt-1 text-sm text-ink/68">{order.deliveryAddress}</p>
         </div>
         <div className="text-right">
-          <p className="text-sm font-semibold text-ink">{formatOrderStatus(order.status)}</p>
-          <p className="mt-2 text-sm text-ink/68">{formatPaymentStatus(order.paymentStatus)}</p>
+          <div className="flex flex-col items-end gap-2">
+            <StatusBadge tone={order.status === "DELIVERED" || order.status === "PICKED_UP" ? "success" : order.status === "OUT_FOR_DELIVERY" ? "info" : "warning"}>{formatOrderStatus(order.status)}</StatusBadge>
+            <StatusBadge tone={order.paymentStatus === "PAID" ? "success" : order.paymentStatus === "FAILED" ? "error" : "warning"}>{formatPaymentStatus(order.paymentStatus)}</StatusBadge>
+          </div>
           <p className="mt-2 text-lg font-semibold text-ink">{formatCurrency(totalAmount)}</p>
           <p className="mt-1 text-xs uppercase tracking-[0.14em] text-ink/55">{totalItems} items</p>
         </div>

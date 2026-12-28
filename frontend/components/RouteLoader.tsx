@@ -14,7 +14,7 @@ export function RouteLoader({
   return (
     <div className={fullScreen ? "app-shell flex min-h-[60vh] items-center justify-center px-4 py-16" : "flex items-center justify-center py-12"}>
       <div
-        className="w-full max-w-xl overflow-hidden rounded-[32px] border px-6 py-8 text-center shadow-soft backdrop-blur-xl sm:px-8"
+        className="w-full max-w-xl overflow-hidden rounded-xl border px-6 py-8 text-center shadow-soft backdrop-blur-xl sm:px-8"
         style={{
           borderColor: "rgb(var(--color-line) / 0.22)",
           backgroundColor: "rgb(var(--color-surface) / 0.9)"

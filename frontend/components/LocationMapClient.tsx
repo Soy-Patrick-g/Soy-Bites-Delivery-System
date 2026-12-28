@@ -32,7 +32,7 @@ export function LocationMapClient({
   ];
 
   return (
-    <div className={`overflow-hidden rounded-[28px] border border-ink/10 ${heightClassName}`}>
+    <div className={`overflow-hidden rounded-xl border border-ink/10 ${heightClassName}`}>
       <MapContainer center={allPoints[0] ?? ACCRA_CENTER} zoom={13} scrollWheelZoom={false} className="h-full w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

@@ -69,7 +69,7 @@ export default function DeliveryRegisterPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-14">
       <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
-        <section className="rounded-[36px] bg-ink p-8 text-cream shadow-soft">
+        <section className="rounded-xl bg-ink p-8 text-cream shadow-soft">
           <p className="text-sm uppercase tracking-[0.22em] text-citrus">Delivery onboarding</p>
           <h1 className="mt-3 font-serif text-5xl">Create your rider account and start claiming routes</h1>
           <p className="mt-5 text-sm leading-7 text-cream/72">
@@ -77,14 +77,14 @@ export default function DeliveryRegisterPage() {
           </p>
         </section>
 
-        <section className="rounded-[36px] border border-white/50 bg-white/90 p-8 shadow-soft">
+        <section className="rounded-xl border border-white/50 bg-white/90 p-8 shadow-soft">
           <form className="grid gap-5 md:grid-cols-2" onSubmit={handleSubmit}>
             <Field label="Full name" value={form.fullName} onChange={(value) => setForm({ ...form, fullName: value })} />
             <Field label="Email" value={form.email} onChange={(value) => setForm({ ...form, email: value })} />
             <PasswordField label="Password" value={form.password} onChange={(value) => setForm({ ...form, password: value })} />
             <PasswordField label="Confirm password" value={confirmPassword} onChange={setConfirmPassword} />
             <Field label="Vehicle type" value={form.vehicleType} onChange={(value) => setForm({ ...form, vehicleType: value })} />
-            <div className="md:col-span-2 rounded-2xl bg-cream px-4 py-3 text-sm text-ink/70">
+            <div className="md:col-span-2 rounded-xl bg-cream px-4 py-3 text-sm text-ink/70">
               Strong password required: {STRONG_PASSWORD_RULE}
             </div>
             <div className="md:col-span-2">
@@ -111,7 +111,7 @@ export default function DeliveryRegisterPage() {
             </div>
 
             {error ? (
-              <p className="md:col-span-2 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+              <p className="md:col-span-2 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
             ) : null}
 
             <div className="md:col-span-2 flex flex-wrap gap-4 pt-2">
@@ -146,7 +146,7 @@ function Field(props: {
         type={props.type ?? "text"}
         value={props.value}
         onChange={(event) => props.onChange(event.target.value)}
-        className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+        className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
       />
     </label>
   );

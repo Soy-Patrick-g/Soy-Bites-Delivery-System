@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { RouteLoader } from "@/components/RouteLoader";
+import { StatusBadge } from "@/components/StatusBadge";
 import { useSlowLoadNotice } from "@/hooks/useSlowLoadNotice";
 import { advanceOwnerOrder, formatCurrency, getOwnerDashboard } from "@/lib/api";
 import { formatOrderStatus, formatPaymentStatus } from "@/lib/order-display";
@@ -105,42 +106,42 @@ export function OwnerDashboardClient() {
   if (error && !dashboard) {
     return (
       <Shell>
-        <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
       </Shell>
     );
   }
 
   return (
     <Shell>
-      {error ? <p className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="mb-6 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
 
       <section className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[32px] bg-ink p-5 text-cream shadow-soft sm:p-6 lg:p-8">
+        <div className="rounded-xl bg-ink p-5 text-cream shadow-soft sm:p-6 lg:p-8">
           <p className="text-sm uppercase tracking-[0.18em] text-citrus">Owner profile</p>
           <h2 className="mt-3 text-3xl font-semibold">{dashboard?.ownerName}</h2>
           <p className="mt-2 text-sm text-cream/65">{dashboard?.ownerEmail}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Allocated revenue</p>
               <p className="mt-3 break-words text-[clamp(1.5rem,2.5vw,2.2rem)] font-semibold leading-tight">{formatCurrency(dashboard?.allocatedRevenue ?? 0)}</p>
               <p className="mt-2 text-sm text-cream/68">Paid food revenue currently allocated to your restaurants.</p>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Wallet balance</p>
               <p className="mt-3 break-words text-[clamp(1.5rem,2.5vw,2.2rem)] font-semibold leading-tight">{formatCurrency(dashboard?.walletBalance ?? 0)}</p>
               <p className="mt-2 text-sm text-cream/68">Current owner wallet before pending withdrawal reservations.</p>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Reserved balance</p>
               <p className="mt-3 break-words text-[clamp(1.5rem,2.5vw,2.2rem)] font-semibold leading-tight">{formatCurrency(dashboard?.reservedBalance ?? 0)}</p>
               <p className="mt-2 text-sm text-cream/68">Pending and approved withdrawals that are waiting to be paid.</p>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Available to withdraw</p>
               <p className="mt-3 break-words text-[clamp(1.5rem,2.5vw,2.2rem)] font-semibold leading-tight">{formatCurrency(dashboard?.availableBalance ?? 0)}</p>
               <p className="mt-2 text-sm text-cream/68">Amount that can be requested right now.</p>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5 sm:col-span-2">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5 sm:col-span-2">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Withdrawn total</p>
               <p className="mt-3 break-words text-[clamp(1.5rem,2.5vw,2.2rem)] font-semibold leading-tight">{formatCurrency(dashboard?.withdrawnTotal ?? 0)}</p>
               <p className="mt-2 text-sm text-cream/68">Successful payouts already sent to your payout destination.</p>
@@ -149,7 +150,7 @@ export function OwnerDashboardClient() {
 
           <div className="mt-8 grid gap-4">
             {dashboard?.restaurants.map((restaurant) => (
-              <article key={restaurant.id} className="rounded-3xl bg-white/8 p-5">
+              <article key={restaurant.id} className="rounded-xl bg-white/8 p-5">
                 <p className="text-xs uppercase tracking-[0.16em] text-citrus">{restaurant.cuisine}</p>
                 {restaurant.brandName ? <p className="mt-2 text-sm text-cream/65">{restaurant.brandName}</p> : null}
                 <h3 className="mt-2 text-2xl font-semibold">{restaurant.name}</h3>
@@ -163,7 +164,7 @@ export function OwnerDashboardClient() {
           </div>
         </div>
 
-        <div className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
+        <div className="rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm uppercase tracking-[0.18em] text-olive">Incoming orders</p>
@@ -186,7 +187,7 @@ export function OwnerDashboardClient() {
                 />
               ))
             ) : (
-              <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/65">
+              <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/65">
                 No orders yet. New customer orders for your restaurants will appear here.
               </p>
             )}
@@ -211,7 +212,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function GateCard(props: { title: string; body: string; href: string; action: string }) {
   return (
-    <div className="rounded-[32px] border border-ink/10 bg-white/90 p-6 shadow-soft sm:p-8">
+    <div className="rounded-xl border border-ink/10 bg-white/90 p-6 shadow-soft sm:p-8">
       <h2 className="text-2xl font-semibold text-ink">{props.title}</h2>
       <p className="mt-4 max-w-xl text-sm leading-7 text-ink/70">{props.body}</p>
       <Link
@@ -241,7 +242,7 @@ function OrderCard(props: { order: Order; busy: boolean; onAdvance: () => void }
     || props.order.status === "READY_FOR_PICKUP";
 
   return (
-    <article className="rounded-[28px] border border-ink/10 bg-cream px-5 py-5">
+    <article className="rounded-xl border border-ink/10 bg-cream px-5 py-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-olive">Order #{props.order.id}</p>
@@ -249,8 +250,10 @@ function OrderCard(props: { order: Order; busy: boolean; onAdvance: () => void }
           <p className="mt-2 text-sm text-ink/68">{props.order.fulfillmentType === "PICKUP" ? `Pickup at ${props.order.deliveryAddress}` : props.order.deliveryAddress}</p>
         </div>
         <div className="text-right">
-          <p className="text-sm font-semibold text-ink">{formatOrderStatus(props.order.status)}</p>
-          <p className="mt-2 text-sm text-ink/68">{formatPaymentStatus(props.order.paymentStatus)}</p>
+          <div className="flex flex-col items-end gap-2">
+            <StatusBadge tone={props.order.status === "DELIVERED" || props.order.status === "PICKED_UP" ? "success" : props.order.status === "OUT_FOR_DELIVERY" || props.order.status === "READY_FOR_PICKUP" ? "info" : "warning"}>{formatOrderStatus(props.order.status)}</StatusBadge>
+            <StatusBadge tone={props.order.paymentStatus === "PAID" ? "success" : props.order.paymentStatus === "FAILED" ? "error" : "warning"}>{formatPaymentStatus(props.order.paymentStatus)}</StatusBadge>
+          </div>
           <p className="mt-2 text-lg font-semibold text-ink">{formatCurrency(props.order.total)}</p>
           <p className="mt-2 text-sm text-olive">Your allocation {formatCurrency(props.order.ownerAllocation)}</p>
         </div>

@@ -191,7 +191,7 @@ export function WithdrawalsClient(props: WithdrawalsClientProps) {
   if (error && !dashboard) {
     return (
       <Shell eyebrow={props.eyebrow} title={props.title}>
-        <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
       </Shell>
     );
   }
@@ -199,7 +199,7 @@ export function WithdrawalsClient(props: WithdrawalsClientProps) {
   if (!dashboard) {
     return (
       <Shell eyebrow={props.eyebrow} title={props.title}>
-        <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/70">
+        <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/70">
           Your withdrawal dashboard is not available right now. Please refresh and try again.
         </p>
       </Shell>
@@ -208,16 +208,16 @@ export function WithdrawalsClient(props: WithdrawalsClientProps) {
 
   return (
     <Shell eyebrow={props.eyebrow} title={props.title}>
-      {error ? <p className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
-      {successMessage ? <p className="mb-6 rounded-2xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700">{successMessage}</p> : null}
+      {error ? <p className="mb-6 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+      {successMessage ? <p className="mb-6 rounded-xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700">{successMessage}</p> : null}
 
       <section className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[32px] bg-ink p-5 text-cream shadow-soft sm:p-6 lg:p-8">
+        <div className="rounded-xl bg-ink p-5 text-cream shadow-soft sm:p-6 lg:p-8">
           <p className="text-sm uppercase tracking-[0.18em] text-citrus">Payout profile</p>
           <h2 className="mt-3 text-3xl font-semibold">{dashboard.fullName}</h2>
           <p className="mt-2 text-sm text-cream/65">{dashboard.email}</p>
 
-          <div className="mt-6 rounded-3xl bg-white/8 p-5">
+          <div className="mt-6 rounded-xl bg-white/8 p-5">
             <p className="text-xs uppercase tracking-[0.16em] text-citrus">Wallet balance</p>
             <p className="mt-3 break-words text-[clamp(1.55rem,2.7vw,2.25rem)] font-semibold leading-tight">{formatCurrency(dashboard.walletBalance)}</p>
             <p className="mt-2 text-sm text-cream/68">
@@ -226,22 +226,22 @@ export function WithdrawalsClient(props: WithdrawalsClientProps) {
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Reserved balance</p>
               <p className="mt-3 break-words text-[clamp(1.35rem,2.2vw,2rem)] font-semibold leading-tight">{formatCurrency(dashboard.reservedBalance)}</p>
               <p className="mt-2 text-sm text-cream/68">Pending and approved requests waiting for admin action or payout.</p>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Available now</p>
               <p className="mt-3 break-words text-[clamp(1.35rem,2.2vw,2rem)] font-semibold leading-tight">{formatCurrency(dashboard.availableBalance)}</p>
               <p className="mt-2 text-sm text-cream/68">Amount that can be requested right now.</p>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Withdrawn total</p>
               <p className="mt-3 break-words text-[clamp(1.35rem,2.2vw,2rem)] font-semibold leading-tight">{formatCurrency(dashboard.withdrawnTotal)}</p>
               <p className="mt-2 text-sm text-cream/68">Successful payouts already processed.</p>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white/8 p-5">
+            <div className="min-w-0 rounded-xl bg-white/8 p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">Recent withdrawal count</p>
               <p className="mt-3 break-words text-[clamp(1.35rem,2.2vw,2rem)] font-semibold leading-tight">{dashboard.withdrawals.length}</p>
               <p className="mt-2 text-sm text-cream/68">Every payout attempt stays in your history for traceability.</p>
@@ -255,7 +255,7 @@ export function WithdrawalsClient(props: WithdrawalsClientProps) {
           </div>
         </div>
 
-        <div className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
+        <div className="rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-olive">Request a payout</p>
             <h2 className="mt-2 text-3xl font-semibold text-ink">Send funds to your bank or mobile money wallet</h2>
@@ -356,7 +356,7 @@ export function WithdrawalsClient(props: WithdrawalsClientProps) {
         </div>
       </section>
 
-      <section className="mt-10 rounded-[32px] border border-ink/10 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
+      <section className="mt-10 rounded-xl border border-ink/10 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
         <div>
           <p className="text-sm uppercase tracking-[0.18em] text-olive">Withdrawal history</p>
           <h2 className="mt-2 text-3xl font-semibold text-ink">Recent payout requests</h2>
@@ -424,7 +424,7 @@ function Shell({ eyebrow, title, children }: { eyebrow: string; title: string; c
 
 function GateCard(props: { title: string; body: string; href: string; action: string }) {
   return (
-    <div className="rounded-[32px] border border-ink/10 bg-white/90 p-6 shadow-soft sm:p-8">
+    <div className="rounded-xl border border-ink/10 bg-white/90 p-6 shadow-soft sm:p-8">
       <h2 className="text-2xl font-semibold text-ink">{props.title}</h2>
       <p className="mt-4 max-w-xl text-sm leading-7 text-ink/70">{props.body}</p>
       <Link href={props.href} className="mt-6 inline-flex rounded-full bg-ember px-6 py-3 text-sm font-semibold text-white">
@@ -465,4 +465,4 @@ function formatDateTime(value: string) {
   }).format(new Date(value));
 }
 
-const FIELD_CLASS = "w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none";
+const FIELD_CLASS = "w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none";

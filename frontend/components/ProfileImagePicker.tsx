@@ -47,7 +47,7 @@ export function ProfileImagePicker({
   }
 
   return (
-    <div className="rounded-[28px] border border-ink/10 bg-cream/70 p-5">
+    <div className="rounded-xl border border-ink/10 bg-cream/70 p-5">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
         <Avatar name={name || APP_NAME} src={imageUrl} className="h-24 w-24 border border-white/60" />
         <div className="flex-1">
@@ -88,7 +88,7 @@ export function ProfileImagePicker({
         onChange={(event) => void handleFileChange(event.target.files?.[0] ?? null)}
       />
 
-      {error ? <p className="mt-4 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="mt-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
     </div>
   );
 }

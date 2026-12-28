@@ -96,7 +96,7 @@ export function LocationPicker({
   }
 
   return (
-    <div className="rounded-[28px] border border-ink/10 bg-white p-5">
+    <div className="rounded-xl border border-ink/10 bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-olive">{title}</p>
@@ -119,14 +119,14 @@ export function LocationPicker({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search street, area, or landmark"
-              className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+              className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
             />
           </label>
 
           {isSearching ? <p className="text-sm text-ink/60">Searching locations...</p> : null}
 
           {suggestions.length ? (
-            <div className="max-h-64 space-y-2 overflow-y-auto rounded-2xl border border-ink/10 bg-cream p-2">
+            <div className="max-h-64 space-y-2 overflow-y-auto rounded-xl border border-ink/10 bg-cream p-2">
               {suggestions.map((suggestion) => (
                 <button
                   key={suggestion.id}
@@ -137,7 +137,7 @@ export function LocationPicker({
                     setSuggestions([]);
                     setError(null);
                   }}
-                  className="block w-full rounded-2xl px-4 py-3 text-left text-sm text-ink transition hover:bg-white"
+                  className="block w-full rounded-xl px-4 py-3 text-left text-sm text-ink transition hover:bg-white"
                 >
                   {suggestion.displayName}
                 </button>
@@ -145,7 +145,7 @@ export function LocationPicker({
             </div>
           ) : null}
 
-          <div className="rounded-2xl bg-cream px-4 py-4 text-sm text-ink/75">
+          <div className="rounded-xl bg-cream px-4 py-4 text-sm text-ink/75">
             <p className="font-semibold text-ink">Selected location</p>
             <p className="mt-2">{value.address || "Choose a location from the map or search results."}</p>
             <p className="mt-2">City: {value.city || "Not resolved yet"}</p>
@@ -153,7 +153,7 @@ export function LocationPicker({
           </div>
 
           {error ? (
-            <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+            <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
           ) : null}
         </div>
 
@@ -173,7 +173,7 @@ export function LocationPicker({
             <button
               type="button"
               onClick={() => setIsMapExpanded(true)}
-              className="absolute inset-0 flex items-end justify-start rounded-[28px] bg-ink/10 p-4 text-left"
+              className="absolute inset-0 flex items-end justify-start rounded-xl bg-ink/10 p-4 text-left"
             >
               <span className="rounded-full bg-white/92 px-4 py-2 text-sm font-semibold text-ink shadow-sm">
                 Open large map to choose location
@@ -188,7 +188,7 @@ export function LocationPicker({
 
       {isMapExpanded ? (
         <div className="fixed inset-0 z-50 bg-ink/65 px-4 py-6 sm:px-6 sm:py-8">
-          <div className="mx-auto flex h-full w-full max-w-6xl flex-col rounded-[32px] bg-white p-5 shadow-soft sm:p-6">
+          <div className="mx-auto flex h-full w-full max-w-6xl flex-col rounded-xl bg-white p-5 shadow-soft sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-olive">Large map picker</p>
@@ -222,7 +222,7 @@ export function LocationPicker({
                 heightClassName="h-[65vh] min-h-[420px]"
               />
 
-              <div className="rounded-[28px] bg-cream p-5">
+              <div className="rounded-xl bg-cream p-5">
                 <p className="text-xs uppercase tracking-[0.16em] text-olive">Current selection</p>
                 <p className="mt-3 text-sm font-semibold text-ink">
                   {value.address || "No resolved address yet"}

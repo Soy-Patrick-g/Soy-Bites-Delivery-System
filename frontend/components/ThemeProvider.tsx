@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 
 type Theme = "light" | "dark";
 
@@ -16,18 +17,22 @@ const STORAGE_KEY = "foodhub-theme";
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [theme, setThemeState] = useState<Theme>("light");
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const savedTheme = window.localStorage.getItem(STORAGE_KEY);
+    const isPortal = pathname.startsWith("/delivery") || pathname.startsWith("/admin") || pathname.startsWith("/restaurant");
     const initialTheme =
       savedTheme === "dark" || savedTheme === "light"
         ? savedTheme
-        : mediaQuery.matches
-          ? "dark"
-          : "light";
+        : isPortal
+          ? "light"
+          : mediaQuery.matches
+            ? "dark"
+            : "light";
 
     document.documentElement.classList.toggle("dark", initialTheme === "dark");
     setThemeState(initialTheme);
@@ -46,7 +51,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     mediaQuery.addEventListener("change", handleSystemThemeChange);
     return () => mediaQuery.removeEventListener("change", handleSystemThemeChange);
-  }, []);
+  }, [pathname]);
 
   const value = useMemo<ThemeContextValue>(() => ({
     theme,

@@ -10,11 +10,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ember: "#c8391b",
-        citrus: "#f2a93b",
-        olive: "#2f6b3c",
-        cream: "#f8f0e5",
-        ink: "#3b2416",
+        ember: "var(--brand-primary)",
+        citrus: "var(--brand-accent)",
+        olive: "var(--brand-success)",
+        cream: "var(--surface-soft)",
+        ink: "var(--text-main)",
         luxury: "rgb(var(--color-luxury) / <alpha-value>)",
         surface: "rgb(var(--color-surface) / <alpha-value>)",
         line: "rgb(var(--color-line) / <alpha-value>)",

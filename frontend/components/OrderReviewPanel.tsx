@@ -50,7 +50,7 @@ export function OrderReviewPanel({ orderId, orderStatus, restaurantName, reviewe
 
   if (orderStatus !== "DELIVERED" && orderStatus !== "PICKED_UP") {
     return (
-      <section id="review" className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
+      <section id="review" className="rounded-xl border border-ink/10 bg-white/90 p-8 shadow-soft">
         <h2 className="text-2xl font-semibold text-ink">Review this restaurant</h2>
         <p className="mt-4 text-sm leading-7 text-ink/70">
           Reviews unlock after the order is marked delivered or picked up.
@@ -61,7 +61,7 @@ export function OrderReviewPanel({ orderId, orderStatus, restaurantName, reviewe
 
   if (!isReady) {
     return (
-      <section id="review" className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
+      <section id="review" className="rounded-xl border border-ink/10 bg-white/90 p-8 shadow-soft">
         <p className="text-sm text-ink/70">Preparing review form...</p>
       </section>
     );
@@ -69,7 +69,7 @@ export function OrderReviewPanel({ orderId, orderStatus, restaurantName, reviewe
 
   if (!session || session.role !== "USER") {
     return (
-      <section id="review" className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
+      <section id="review" className="rounded-xl border border-ink/10 bg-white/90 p-8 shadow-soft">
         <h2 className="text-2xl font-semibold text-ink">Review this restaurant</h2>
         <p className="mt-4 text-sm leading-7 text-ink/70">
           Sign in with the customer account that placed this order to leave a review for {restaurantName}.
@@ -86,7 +86,7 @@ export function OrderReviewPanel({ orderId, orderStatus, restaurantName, reviewe
 
   if (isDone) {
     return (
-      <section id="review" className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
+      <section id="review" className="rounded-xl border border-ink/10 bg-white/90 p-8 shadow-soft">
         <h2 className="text-2xl font-semibold text-ink">Review submitted</h2>
         <p className="mt-4 text-sm leading-7 text-ink/70">
           Thanks for sharing feedback about {restaurantName}. Your review now contributes to that restaurant’s rating.
@@ -96,13 +96,13 @@ export function OrderReviewPanel({ orderId, orderStatus, restaurantName, reviewe
   }
 
   return (
-    <section id="review" className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
+    <section id="review" className="rounded-xl border border-ink/10 bg-white/90 p-8 shadow-soft">
       <h2 className="text-2xl font-semibold text-ink">Review {restaurantName}</h2>
       <p className="mt-3 text-sm leading-7 text-ink/70">
         Your order is complete, so you can now rate the food and service for this restaurant.
       </p>
 
-      {error ? <p className="mt-5 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="mt-5 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
 
       <form className="mt-6 space-y-5" onSubmit={(event) => void handleSubmit(event)}>
         <div>
@@ -120,7 +120,7 @@ export function OrderReviewPanel({ orderId, orderStatus, restaurantName, reviewe
             rows={5}
             maxLength={1000}
             placeholder="What stood out about the food, packaging, or delivery?"
-            className="mt-3 w-full rounded-[24px] border border-ink/10 bg-cream px-4 py-4 text-sm text-ink outline-none transition focus:border-olive"
+            className="mt-3 w-full rounded-xl border border-ink/10 bg-cream px-4 py-4 text-sm text-ink outline-none transition focus:border-olive"
           />
         </label>
 

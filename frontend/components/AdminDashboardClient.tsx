@@ -6,6 +6,7 @@ import type { FormEvent, ReactNode } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { DashboardStat } from "@/components/DashboardStat";
 import { RouteLoader } from "@/components/RouteLoader";
+import { StatusBadge } from "@/components/StatusBadge";
 import { useSlowLoadNotice } from "@/hooks/useSlowLoadNotice";
 import {
   approveAdminWithdrawal,
@@ -54,7 +55,7 @@ const DEFAULT_FILTERS: AdminTransactionFilters = {
   sortDirection: "desc"
 };
 
-const FIELD_CLASS = "w-full rounded-2xl border border-white/10 bg-ink/40 px-4 py-3 text-sm text-cream outline-none";
+const FIELD_CLASS = "w-full rounded-xl border border-white/10 bg-ink/40 px-4 py-3 text-sm text-cream outline-none";
 
 export function AdminDashboardClient() {
   const { isReady, session } = useAuth();
@@ -491,7 +492,7 @@ export function AdminDashboardClient() {
   if (error || !dashboard) {
     return (
       <Shell>
-        <p className="rounded-3xl border border-red-300/30 bg-red-500/10 px-5 py-4 text-sm text-red-100">
+        <p className="rounded-xl border border-red-300/30 bg-red-500/10 px-5 py-4 text-sm text-red-100">
           {error ?? "Unable to load dashboard."}
         </p>
       </Shell>
@@ -542,7 +543,7 @@ export function AdminDashboardClient() {
       </section>
 
       <section className="mt-10 grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+        <div className="rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Delivery settings</p>
             <h2 className="mt-2 text-3xl font-semibold">Pricing and commission controls</h2>
@@ -634,7 +635,7 @@ export function AdminDashboardClient() {
           )}
         </div>
 
-        <div className="rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+        <div className="rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Rider earnings</p>
             <h2 className="mt-2 text-3xl font-semibold">Commission totals by delivery personnel</h2>
@@ -642,7 +643,7 @@ export function AdminDashboardClient() {
           <div className="mt-6 space-y-4">
             {dashboard.deliveryPersonnelEarnings.length ? (
               dashboard.deliveryPersonnelEarnings.map((person) => (
-                <div key={person.deliveryPersonId} className="rounded-3xl border border-white/10 bg-white/8 p-5">
+                <div key={person.deliveryPersonId} className="rounded-xl border border-white/10 bg-white/8 p-5">
                   <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <div className="min-w-0">
                       <p className="break-words text-lg font-semibold">{person.deliveryPersonName}</p>
@@ -654,15 +655,15 @@ export function AdminDashboardClient() {
                     </div>
                   </div>
                   <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                    <div className="min-w-0 rounded-2xl bg-white/6 px-4 py-3 text-sm text-cream/78">
+                    <div className="min-w-0 rounded-xl bg-white/6 px-4 py-3 text-sm text-cream/78">
                       <p className="text-xs uppercase tracking-[0.14em] text-citrus">Completed</p>
                       <p className="mt-2 break-words text-lg font-semibold text-cream">{person.completedDeliveries}</p>
                     </div>
-                    <div className="min-w-0 rounded-2xl bg-white/6 px-4 py-3 text-sm text-cream/78">
+                    <div className="min-w-0 rounded-xl bg-white/6 px-4 py-3 text-sm text-cream/78">
                       <p className="text-xs uppercase tracking-[0.14em] text-citrus">Pending</p>
                       <p className="mt-2 break-words text-lg font-semibold text-cream">{formatCurrency(person.pendingEarnings)}</p>
                     </div>
-                    <div className="min-w-0 rounded-2xl bg-white/6 px-4 py-3 text-sm text-cream/78">
+                    <div className="min-w-0 rounded-xl bg-white/6 px-4 py-3 text-sm text-cream/78">
                       <p className="text-xs uppercase tracking-[0.14em] text-citrus">Paid</p>
                       <p className="mt-2 break-words text-lg font-semibold text-cream">{formatCurrency(person.paidEarnings)}</p>
                     </div>
@@ -670,13 +671,13 @@ export function AdminDashboardClient() {
                 </div>
               ))
             ) : (
-              <p className="rounded-2xl bg-white/8 px-4 py-3 text-sm text-cream/70">No rider commissions have been recorded yet.</p>
+              <p className="rounded-xl bg-white/8 px-4 py-3 text-sm text-cream/70">No rider commissions have been recorded yet.</p>
             )}
           </div>
         </div>
       </section>
 
-      <section className="mt-10 rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+      <section className="mt-10 rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Withdrawals</p>
@@ -766,7 +767,7 @@ export function AdminDashboardClient() {
         </div>
       </section>
 
-      <section className="mt-10 rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+      <section className="mt-10 rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Earning history</p>
@@ -785,7 +786,7 @@ export function AdminDashboardClient() {
         </div>
         <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {dashboard.volumeTrends.map((point) => (
-            <div key={point.label} className="rounded-3xl border border-white/10 bg-white/8 p-4">
+            <div key={point.label} className="rounded-xl border border-white/10 bg-white/8 p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-citrus">{point.label}</p>
               <p className="mt-3 text-2xl font-semibold">{formatCurrency(point.volume)}</p>
               <p className="mt-2 text-sm text-cream/70">{point.transactionCount} transactions</p>
@@ -794,7 +795,7 @@ export function AdminDashboardClient() {
         </div>
       </section>
 
-      <section className="mt-10 rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+      <section className="mt-10 rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Transactions</p>
@@ -963,7 +964,7 @@ export function AdminDashboardClient() {
         </div>
       </section>
 
-      <section className="mt-10 rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+      <section className="mt-10 rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Commission ledger</p>
@@ -1058,7 +1059,7 @@ export function AdminDashboardClient() {
       </section>
 
       <section className="mt-10 grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+        <div className="rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.18em] text-citrus">User insights</p>
@@ -1085,7 +1086,7 @@ export function AdminDashboardClient() {
               </p>
             ) : (
               users.map((user) => (
-                <div key={user.id} className="rounded-3xl border border-white/10 bg-white/8 p-5">
+                <div key={user.id} className="rounded-xl border border-white/10 bg-white/8 p-5">
                   <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <div>
                       <p className="text-lg font-semibold">{user.fullName}</p>
@@ -1125,7 +1126,7 @@ export function AdminDashboardClient() {
                     </button>
                   </div>
                   {user.alertNote ? (
-                    <p className="mt-4 rounded-2xl border border-red-300/20 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+                    <p className="mt-4 rounded-xl border border-red-300/20 bg-red-500/10 px-4 py-3 text-sm text-red-100">
                       {user.alertNote}
                     </p>
                   ) : null}
@@ -1134,7 +1135,7 @@ export function AdminDashboardClient() {
                       <p className="text-sm text-cream/65">No transaction history recorded for this user.</p>
                     ) : (
                       user.recentTransactions.map((transaction) => (
-                        <div key={transaction.transactionId} className="flex flex-col gap-1 rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm md:flex-row md:items-center md:justify-between">
+                        <div key={transaction.transactionId} className="flex flex-col gap-1 rounded-xl border border-white/8 bg-white/5 px-4 py-3 text-sm md:flex-row md:items-center md:justify-between">
                           <span>{transaction.reference}</span>
                           <span>{formatCurrency(transaction.amount)}</span>
                           <span>{transaction.status}</span>
@@ -1150,12 +1151,12 @@ export function AdminDashboardClient() {
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+          <div className="rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Sessions</p>
             <h2 className="mt-2 text-3xl font-semibold">Active session inventory</h2>
             <div className="mt-6 space-y-3">
               {sessions.map((record) => (
-                <div key={record.id} className="rounded-3xl border border-white/10 bg-white/8 p-4">
+                <div key={record.id} className="rounded-xl border border-white/10 bg-white/8 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-semibold">{record.userName}</p>
@@ -1173,12 +1174,12 @@ export function AdminDashboardClient() {
             </div>
           </div>
 
-          <div className="rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+          <div className="rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Audit log</p>
             <h2 className="mt-2 text-3xl font-semibold">Recent administrative trace</h2>
             <div className="mt-6 space-y-3">
               {auditLogs.map((log) => (
-                <div key={log.id} className="rounded-3xl border border-white/10 bg-white/8 p-4">
+                <div key={log.id} className="rounded-xl border border-white/10 bg-white/8 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-semibold">{log.action}</p>
@@ -1197,7 +1198,7 @@ export function AdminDashboardClient() {
         </div>
       </section>
 
-      <section className="mt-10 rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+      <section className="mt-10 rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-citrus">Restaurant controls</p>
@@ -1226,7 +1227,7 @@ export function AdminDashboardClient() {
             <p className="text-sm text-cream/70">No restaurants matched the current search.</p>
           ) : (
             restaurants.map((restaurant) => (
-              <div key={restaurant.id} className="rounded-3xl border border-white/10 bg-white/8 p-5">
+              <div key={restaurant.id} className="rounded-xl border border-white/10 bg-white/8 p-5">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                   <div>
                     <p className="text-lg font-semibold">{restaurant.brandName ? `${restaurant.brandName} · ${restaurant.name}` : restaurant.name}</p>
@@ -1273,14 +1274,14 @@ export function AdminDashboardClient() {
         </div>
       </section>
 
-      <section className="mt-10 rounded-[36px] border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
+      <section className="mt-10 rounded-xl border border-white/10 bg-white/6 p-5 shadow-soft sm:p-8">
         <div className="mb-6">
           <p className="text-sm uppercase tracking-[0.18em] text-citrus">Top restaurants</p>
           <h2 className="mt-2 text-3xl font-semibold">Current customer favorites</h2>
         </div>
         <div className="grid gap-4">
           {dashboard.topRestaurants.map((restaurant) => (
-            <div key={restaurant.id} className="grid gap-3 rounded-3xl border border-white/10 bg-white/8 p-5 lg:grid-cols-[1.2fr_0.8fr_0.6fr]">
+            <div key={restaurant.id} className="grid gap-3 rounded-xl border border-white/10 bg-white/8 p-5 lg:grid-cols-[1.2fr_0.8fr_0.6fr]">
               <div>
                 <p className="text-xs uppercase tracking-[0.16em] text-citrus">{restaurant.cuisine}</p>
                 <h3 className="mt-2 text-2xl font-semibold">{restaurant.name}</h3>
@@ -1320,7 +1321,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function MetricCard({ title, value, detail }: { title: string; value: string; detail: string }) {
   return (
-    <div className="rounded-[28px] border border-white/10 bg-white/8 p-6 text-cream shadow-soft">
+    <div className="rounded-xl border border-white/10 bg-white/8 p-6 text-cream shadow-soft">
       <p className="text-xs uppercase tracking-[0.22em] text-cream/60">{title}</p>
       <h3 className="mt-4 text-4xl font-semibold">{value}</h3>
       <p className="mt-3 text-sm text-cream/70">{detail}</p>
@@ -1331,7 +1332,7 @@ function MetricCard({ title, value, detail }: { title: string; value: string; de
 function EarningsHistoryChart({ points }: { points: AdminTrendPoint[] }) {
   if (points.length === 0) {
     return (
-      <div className="rounded-[28px] border border-dashed border-white/10 bg-white/5 px-6 py-10 text-sm text-cream/65">
+      <div className="rounded-xl border border-dashed border-white/10 bg-white/5 px-6 py-10 text-sm text-cream/65">
         No earning history is available yet.
       </div>
     );
@@ -1359,7 +1360,7 @@ function EarningsHistoryChart({ points }: { points: AdminTrendPoint[] }) {
   const areaPath = `${linePath} L ${pathPoints[pathPoints.length - 1]?.x ?? paddingX} ${height - paddingBottom} L ${pathPoints[0]?.x ?? paddingX} ${height - paddingBottom} Z`;
 
   return (
-    <div className="rounded-[32px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04))] p-4 sm:p-6">
+    <div className="rounded-xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04))] p-4 sm:p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-citrus">Gross earnings</p>
@@ -1437,38 +1438,18 @@ function FilterInput({ label, children }: { label: string; children: ReactNode }
 }
 
 function Badge({ children, tone }: { children: ReactNode; tone: "neutral" | "amber" | "green" | "red" }) {
-  const styles = {
-    neutral: "border-white/15 bg-white/10 text-cream",
-    amber: "border-amber-300/30 bg-amber-500/10 text-amber-100",
-    green: "border-emerald-300/30 bg-emerald-500/10 text-emerald-100",
-    red: "border-red-300/30 bg-red-500/10 text-red-100"
-  } satisfies Record<string, string>;
-
-  return (
-    <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${styles[tone]}`}>
-      {children}
-    </span>
-  );
+  const statusTone = tone === "green" ? "success" : tone === "amber" ? "warning" : tone === "red" ? "error" : "neutral";
+  return <StatusBadge tone={statusTone}>{children}</StatusBadge>;
 }
 
 function AdminWithdrawalStatusPill({ status }: { status: AdminWithdrawal["status"] }) {
-  const styles = {
-    PENDING: "border-amber-300/30 bg-amber-500/10 text-amber-100",
-    APPROVED: "border-sky-300/30 bg-sky-500/10 text-sky-100",
-    REJECTED: "border-red-300/30 bg-red-500/10 text-red-100",
-    PAID: "border-emerald-300/30 bg-emerald-500/10 text-emerald-100"
-  } satisfies Record<AdminWithdrawal["status"], string>;
-
-  return (
-    <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${styles[status]}`}>
-      {status}
-    </span>
-  );
+  const tone = status === "PENDING" ? "warning" : status === "APPROVED" ? "info" : status === "REJECTED" ? "error" : "success";
+  return <StatusBadge tone={tone}>{status}</StatusBadge>;
 }
 
 function GateCard(props: { title: string; body: string; href: string; action: string }) {
   return (
-    <div className="rounded-[32px] border border-white/10 bg-white/6 p-6 shadow-soft sm:p-8">
+    <div className="rounded-xl border border-white/10 bg-white/6 p-6 shadow-soft sm:p-8">
       <h2 className="text-2xl font-semibold">{props.title}</h2>
       <p className="mt-4 max-w-xl text-sm leading-7 text-cream/70">{props.body}</p>
       <Link

@@ -61,14 +61,14 @@ export default function LoginPage() {
       description={`Sign in to place orders, track deliveries, or manage your ${APP_NAME} account.`}
       leftContent={
         <>
-          <div className="rounded-[28px] border border-white/10 bg-white/6 p-5 text-sm">
+          <div className="rounded-xl border border-white/10 bg-white/6 p-5 text-sm">
             <p className="font-semibold uppercase tracking-[0.18em] text-citrus">Order with confidence</p>
             <p className="mt-3 leading-7 text-cream/72">
               Access your saved details, continue to checkout, and follow every order from confirmation to delivery.
             </p>
           </div>
 
-          <div className="rounded-[28px] border border-white/10 bg-white/6 p-5 text-sm">
+          <div className="rounded-xl border border-white/10 bg-white/6 p-5 text-sm">
             <p className="font-semibold uppercase tracking-[0.18em] text-citrus">Want to sell on {APP_NAME}?</p>
             <p className="mt-3 leading-7 text-cream/72">
               Create your restaurant account, register your location, and start receiving customer orders.
@@ -78,7 +78,7 @@ export default function LoginPage() {
             </Link>
           </div>
 
-          <div className="rounded-[28px] border border-white/10 bg-white/6 p-5 text-sm">
+          <div className="rounded-xl border border-white/10 bg-white/6 p-5 text-sm">
             <p className="font-semibold uppercase tracking-[0.18em] text-citrus">Want to deliver orders?</p>
             <p className="mt-3 leading-7 text-cream/72">
               Join the delivery network, claim available routes, and keep customers updated while you are on the road.
@@ -98,7 +98,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="Enter your email address"
-                className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+                className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
                 required
               />
             </label>
@@ -112,7 +112,7 @@ export default function LoginPage() {
             </div>
 
             {error ? (
-              <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+              <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
             ) : null}
 
             <button

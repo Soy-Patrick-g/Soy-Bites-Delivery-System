@@ -12,7 +12,7 @@ const footerLinks = [
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-line/15 bg-surface text-ink">
-      <div className="app-shell flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="app-shell flex flex-col gap-6 pb-24 pt-8 sm:flex-row sm:items-center sm:justify-between sm:pb-8">
         <div>
           <p className="text-sm font-extrabold tracking-[0.13em]">{APP_NAME}</p>
           <p className="mt-1 text-base text-ink/75">Browse nearby restaurants and review delivery fees before checkout.</p>

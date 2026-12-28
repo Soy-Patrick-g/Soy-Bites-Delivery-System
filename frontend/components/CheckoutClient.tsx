@@ -191,7 +191,7 @@ export function CheckoutClient() {
   if (!session) {
     return (
       <Shell>
-        <div className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
+        <div className="rounded-xl border border-ink/10 bg-white/90 p-8 shadow-soft">
           <h2 className="text-2xl font-semibold text-ink">Login required</h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-ink/70">
             Sign in to confirm your delivery address, place your order, and track it from one place.
@@ -217,7 +217,7 @@ export function CheckoutClient() {
 
     return (
       <Shell>
-        <div className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
+        <div className="rounded-xl border border-ink/10 bg-white/90 p-8 shadow-soft">
           <h2 className="text-2xl font-semibold text-ink">Customer checkout only</h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-ink/70">
             This checkout is available for customer accounts. Please switch to a customer account to place an order.
@@ -249,7 +249,7 @@ export function CheckoutClient() {
     <Shell>
       <section className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_400px] xl:items-start">
         <div className="space-y-8">
-          <section className="rounded-[32px] border border-white/50 bg-white/85 p-5 shadow-soft sm:p-6 lg:p-8">
+          <section className="rounded-xl border border-white/50 bg-white/85 p-5 shadow-soft sm:p-6 lg:p-8">
             <h2 className="text-2xl font-semibold text-ink">How you’ll get your order</h2>
             <div role="group" aria-label="Fulfillment method" className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-cream p-1">
               <button type="button" aria-pressed={fulfillmentType === "DELIVERY"} onClick={() => { setFulfillmentType("DELIVERY"); setLocationError(""); }} className={`min-h-12 rounded-lg px-4 font-semibold ${fulfillmentType === "DELIVERY" ? "bg-white text-ink shadow-sm" : "text-ink/75"}`}>Delivery</button>
@@ -272,7 +272,7 @@ export function CheckoutClient() {
             </div>
           </section>
 
-          {fulfillmentType === "DELIVERY" ? <section className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
+          {fulfillmentType === "DELIVERY" ? <section className="rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-sm uppercase tracking-[0.18em] text-olive">Route planning</p>
@@ -283,7 +283,7 @@ export function CheckoutClient() {
               </p>
             </div>
             <LocationMap restaurants={mappedRestaurants} deliveryPoint={deliveryPoint} />
-          </section> : <section className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
+          </section> : <section className="rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-olive">Pickup locations</p>
             <h2 className="mt-2 text-2xl font-semibold text-ink">Collect each restaurant order</h2>
             <div className="mt-4 grid gap-3">
@@ -291,7 +291,7 @@ export function CheckoutClient() {
             </div>
           </section>}
 
-          <section className="rounded-[32px] bg-ink p-5 text-cream shadow-soft sm:p-6">
+          <section className="rounded-xl bg-ink p-5 text-cream shadow-soft sm:p-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-sm uppercase tracking-[0.18em] text-cream/60">Your cart</p>
@@ -304,7 +304,7 @@ export function CheckoutClient() {
 
             <div className="mt-6 space-y-6">
               {groupedItems.map((group) => (
-                <article key={group.restaurantName} className="rounded-[28px] bg-white/8 p-5">
+                <article key={group.restaurantName} className="rounded-xl bg-white/8 p-5">
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
                       <p className="text-xs uppercase tracking-[0.16em] text-citrus">Restaurant</p>
@@ -315,8 +315,8 @@ export function CheckoutClient() {
 
                   <div className="mt-5 space-y-4">
                     {group.items.map((item) => (
-                      <div key={item.menuItemId} className="grid gap-4 rounded-3xl bg-white/8 p-4 md:grid-cols-[96px_1fr_auto] md:items-center">
-                        <div className="relative h-24 overflow-hidden rounded-2xl bg-cream">
+                      <div key={item.menuItemId} className="grid gap-4 rounded-xl bg-white/8 p-4 md:grid-cols-[96px_1fr_auto] md:items-center">
+                        <div className="relative h-24 overflow-hidden rounded-xl bg-cream">
                           {item.imageUrl ? (
                             <img src={item.imageUrl} alt={item.itemName} className="h-full w-full object-cover" />
                           ) : (
@@ -360,7 +360,7 @@ export function CheckoutClient() {
           <h2 className="mt-4 text-3xl font-semibold">Proceed to one checkout</h2>
           <div className="mt-6 space-y-6">
             {groupedItems.map((group) => (
-              <div key={group.restaurantName} className="rounded-3xl bg-white/8 p-4">
+              <div key={group.restaurantName} className="rounded-xl bg-white/8 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <p className="font-semibold">{group.restaurantName}</p>
                   <span className="text-sm text-cream/65">{fulfillmentType === "PICKUP" ? "Pickup" : `${formatCurrency(group.deliveryFee)} delivery`}</span>
@@ -406,7 +406,7 @@ export function CheckoutClient() {
             {isSubmitting ? "Placing combined order..." : "Place combined order"}
           </button>
           {isSubmitting && showSlowLoadNotice ? (
-            <p className="mt-4 rounded-2xl bg-white/8 px-4 py-3 text-sm text-cream/75">
+            <p className="mt-4 rounded-xl bg-white/8 px-4 py-3 text-sm text-cream/75">
               This is taking longer than usual, but your order is still being submitted.
             </p>
           ) : null}
@@ -441,7 +441,7 @@ function Field(props: {
         readOnly={props.readOnly}
         value={props.value}
         onChange={(event) => props.onChange?.(event.target.value)}
-        className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+        className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
       />
     </label>
   );
@@ -449,7 +449,7 @@ function Field(props: {
 
 function ErrorMessage({ message, dark = false }: { message: string; dark?: boolean }) {
   return (
-    <p className={`mt-6 rounded-2xl px-4 py-3 text-sm ${dark ? "bg-red-500/15 text-red-100" : "bg-red-500/10 text-red-700"}`}>
+    <p className={`mt-6 rounded-xl px-4 py-3 text-sm ${dark ? "bg-red-500/15 text-red-100" : "bg-red-500/10 text-red-700"}`}>
       {message}
     </p>
   );

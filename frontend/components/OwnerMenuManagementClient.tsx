@@ -357,7 +357,7 @@ export function OwnerMenuManagementClient() {
         <div className="space-y-3">
           <p className="text-sm text-ink/70">Loading menu management...</p>
           {showSlowLoadNotice ? (
-            <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/70">
+            <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/70">
               This page is taking longer to load. The request is still running.
             </p>
           ) : null}
@@ -395,7 +395,7 @@ export function OwnerMenuManagementClient() {
   if (error && !dashboard) {
     return (
       <Shell>
-        <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
       </Shell>
     );
   }
@@ -405,11 +405,11 @@ export function OwnerMenuManagementClient() {
 
   return (
     <Shell>
-      {error ? <p className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="mb-6 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
 
-      <section className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
+      <section className="rounded-xl border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
         <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="rounded-[28px] bg-cream p-6">
+          <div className="rounded-xl bg-cream p-6">
             <p className="text-xs uppercase tracking-[0.16em] text-olive">Branch management</p>
             <h2 className="mt-2 text-2xl font-semibold text-ink">Create a new branch when you need one</h2>
             <p className="mt-4 text-sm leading-6 text-ink/68">
@@ -465,7 +465,7 @@ export function OwnerMenuManagementClient() {
 
             {selectedRestaurant ? (
               <div className="mt-8 grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
-                <div className="rounded-[28px] bg-cream p-6">
+                <div className="rounded-xl bg-cream p-6">
                   <p className="text-xs uppercase tracking-[0.16em] text-olive">
                     {editingMenuItemId === null ? "Add new food" : "Edit food"}
                   </p>
@@ -480,7 +480,7 @@ export function OwnerMenuManagementClient() {
                     <Field label="Price (gh₵)" value={menuForm.price} onChange={(value) => setMenuForm({ ...menuForm, price: value })} />
                     <div className="block">
                       <span className="mb-2 block text-sm font-medium text-ink/70">Menu image</span>
-                      <div className="rounded-2xl border border-ink/10 bg-white p-4">
+                      <div className="rounded-xl border border-ink/10 bg-white p-4">
                         <div className="flex flex-wrap items-center gap-3">
                           <label className="inline-flex cursor-pointer rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream">
                             {isUploadingImage ? "Uploading..." : "Upload from device"}
@@ -507,7 +507,7 @@ export function OwnerMenuManagementClient() {
                           You can upload a file or paste an existing hosted image URL.
                         </p>
                         {menuForm.imageUrl ? (
-                          <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-cream">
+                          <div className="mt-4 overflow-hidden rounded-xl border border-ink/10 bg-cream">
                             <img src={menuForm.imageUrl} alt="Menu item preview" className="h-40 w-full object-cover" />
                           </div>
                         ) : null}
@@ -565,7 +565,7 @@ export function OwnerMenuManagementClient() {
                   </div>
                 </div>
 
-                <div className="rounded-[28px] border border-ink/10 bg-white p-6">
+                <div className="rounded-xl border border-ink/10 bg-white p-6">
                   <p className="text-xs uppercase tracking-[0.16em] text-olive">Current menu</p>
                   <h3 className="mt-2 text-2xl font-semibold text-ink">Items for {selectedRestaurant.name}</h3>
                   <div className="mt-6 space-y-4">
@@ -573,7 +573,7 @@ export function OwnerMenuManagementClient() {
                       <p className="text-sm text-ink/65">Loading menu...</p>
                     ) : selectedMenu.length ? (
                       selectedMenu.map((item) => (
-                        <article key={item.id} className="rounded-[24px] border border-ink/10 bg-cream px-5 py-5">
+                        <article key={item.id} className="rounded-xl border border-ink/10 bg-cream px-5 py-5">
                           <div className="flex flex-wrap items-start justify-between gap-4">
                             <div>
                               <h4 className="text-xl font-semibold text-ink">{item.name}</h4>
@@ -613,7 +613,7 @@ export function OwnerMenuManagementClient() {
                         </article>
                       ))
                     ) : (
-                      <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/65">
+                      <p className="rounded-xl bg-cream px-4 py-3 text-sm text-ink/65">
                         No foods have been added for this restaurant yet.
                       </p>
                     )}
@@ -623,7 +623,7 @@ export function OwnerMenuManagementClient() {
             ) : null}
           </>
         ) : (
-          <p className="mt-6 rounded-2xl bg-cream px-4 py-3 text-sm text-ink/65">
+          <p className="mt-6 rounded-xl bg-cream px-4 py-3 text-sm text-ink/65">
             Register a restaurant first before adding menu items.
           </p>
         )}
@@ -632,7 +632,7 @@ export function OwnerMenuManagementClient() {
       {showBranchModal ? (
         <div className="fixed inset-0 z-40 overflow-y-auto bg-ink/55 px-4 py-6 sm:px-6 sm:py-10">
           <div className="flex min-h-full items-start justify-center">
-            <div className="w-full max-w-2xl rounded-[32px] bg-white p-6 shadow-soft sm:p-8 max-h-[calc(100vh-3rem)] overflow-y-auto">
+            <div className="w-full max-w-2xl rounded-xl bg-white p-6 shadow-soft sm:p-8 max-h-[calc(100vh-3rem)] overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.16em] text-olive">Create branch</p>
@@ -715,7 +715,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function GateCard(props: { title: string; body: string; href: string; action: string }) {
   return (
-    <div className="rounded-[32px] border border-ink/10 bg-white/90 p-6 shadow-soft sm:p-8">
+    <div className="rounded-xl border border-ink/10 bg-white/90 p-6 shadow-soft sm:p-8">
       <h2 className="text-2xl font-semibold text-ink">{props.title}</h2>
       <p className="mt-4 max-w-xl text-sm leading-7 text-ink/70">{props.body}</p>
       <Link
@@ -735,7 +735,7 @@ function Field(props: { label: string; value: string; onChange: (value: string) 
       <input
         value={props.value}
         onChange={(event) => props.onChange(event.target.value)}
-        className="w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none"
+        className="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none"
       />
     </label>
   );
@@ -749,7 +749,7 @@ function AreaField(props: { label: string; value: string; onChange: (value: stri
         value={props.value}
         onChange={(event) => props.onChange(event.target.value)}
         rows={4}
-        className="w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none"
+        className="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none"
       />
     </label>
   );
@@ -757,7 +757,7 @@ function AreaField(props: { label: string; value: string; onChange: (value: stri
 
 function ToggleField(props: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
   return (
-    <label className="flex items-center gap-3 rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink">
+    <label className="flex items-center gap-3 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink">
       <input
         type="checkbox"
         checked={props.checked}

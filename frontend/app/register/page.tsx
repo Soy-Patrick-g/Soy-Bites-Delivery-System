@@ -61,14 +61,14 @@ export default function RegisterPage() {
       description="Create your customer account to order from nearby restaurants, save your details, and track deliveries."
       leftContent={
         <>
-          <div className="rounded-[28px] border border-white/10 bg-white/6 p-5 text-sm">
+          <div className="rounded-xl border border-white/10 bg-white/6 p-5 text-sm">
             <p className="font-semibold uppercase tracking-[0.18em] text-citrus">What you can do</p>
             <p className="mt-3 leading-7 text-cream/72">
               Browse restaurants, place orders, manage your account, and follow every delivery from checkout to drop-off.
             </p>
           </div>
 
-          <div className="rounded-[28px] border border-white/10 bg-white/6 p-5 text-sm">
+          <div className="rounded-xl border border-white/10 bg-white/6 p-5 text-sm">
             <p className="font-semibold uppercase tracking-[0.18em] text-citrus">Password security</p>
             <p className="mt-3 leading-7 text-cream/72">{STRONG_PASSWORD_RULE}</p>
           </div>
@@ -82,7 +82,7 @@ export default function RegisterPage() {
             value={fullName}
             onChange={(event) => setFullName(event.target.value)}
             placeholder="Enter your full name"
-            className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+            className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
             required
           />
         </label>
@@ -94,7 +94,7 @@ export default function RegisterPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="Enter your email address"
-            className="w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
+            className="w-full rounded-xl border border-ink/10 bg-cream px-4 py-3 text-sm text-ink outline-none"
             required
           />
         </label>
@@ -109,7 +109,7 @@ export default function RegisterPage() {
         />
 
         {error ? (
-          <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
+          <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p>
         ) : null}
 
         <button
