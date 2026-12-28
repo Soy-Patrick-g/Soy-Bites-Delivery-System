@@ -6,15 +6,19 @@ $backendDir = Join-Path $repoRoot "backend"
 $frontendDir = Join-Path $repoRoot "frontend"
 $appConfig = Join-Path $backendDir "src\main\resources\application.yml"
 $template = Join-Path $backendDir "src\main\resources\application.template.yml"
-$maven = Join-Path $env:USERPROFILE "tools\apache-maven-3.9.9\bin\mvn.cmd"
+$mavenCommand = Get-Command mvn.cmd -ErrorAction SilentlyContinue
+if (-not $mavenCommand) {
+    $mavenCommand = Get-Command mvn -ErrorAction SilentlyContinue
+}
+$maven = if ($mavenCommand) { $mavenCommand.Source } else { Join-Path $env:USERPROFILE "tools\apache-maven-3.9.9\bin\mvn.cmd" }
 
 if (-not (Test-Path $appConfig)) {
     Copy-Item $template $appConfig
-    Write-Warning "Created backend/src/main/resources/application.yml from the template. Fill in your database and API credentials before starting the backend."
+    throw "Created backend/src/main/resources/application.yml from the template. Configure PostgreSQL and the JWT secret, then run this script again."
 }
 
 if (-not (Test-Path $maven)) {
-    throw "Maven was not found at $maven. Install Apache Maven 3.9+ and update this script."
+    throw "Maven was not found on PATH or at $maven. Install Apache Maven 3.9+ and add it to PATH."
 }
 
 if (-not (Test-Path (Join-Path $frontendDir "node_modules"))) {

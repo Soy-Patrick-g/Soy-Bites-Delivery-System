@@ -100,13 +100,21 @@ Open `http://localhost:3000`. The backend CORS config allows both `localhost:300
 
 ### Quick start script
 
-Once setup is done, both servers can be started from the repo root with:
+Once setup is done, start both servers from the repository root.
+
+On Windows PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\run-dev.ps1
 ```
 
-It opens two terminal windows (backend on 8080, frontend on 3000) and creates `application.yml` from the template if it is missing.
+On Linux:
+
+```bash
+bash scripts/run-dev.sh
+```
+
+The Windows script opens separate terminal windows. The Linux script runs both services in the current terminal and stops both when you press Ctrl+C. Both scripts install frontend dependencies if `frontend/node_modules` is missing and require Maven on PATH (Windows also checks the documented local install path). If `backend/src/main/resources/application.yml` is missing, each script copies the template and asks you to configure PostgreSQL and the JWT secret before starting. PostgreSQL must be running and configured first.
 
 ## Demo Accounts
 
