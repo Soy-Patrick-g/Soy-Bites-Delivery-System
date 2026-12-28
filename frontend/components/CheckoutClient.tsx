@@ -9,8 +9,8 @@ import { useBrowseLocation } from "@/components/BrowseLocationProvider";
 import { useCart } from "@/components/CartProvider";
 import { LocationPicker } from "@/components/LocationPicker";
 import { LocationMap } from "@/components/LocationMap";
-import { RouteLoader } from "@/components/RouteLoader";
 import { useSlowLoadNotice } from "@/hooks/useSlowLoadNotice";
+import { CartLoadingSkeleton, ConnectionLostState, EmptyCartState } from "@/components/CheckoutStateScreens";
 import { formatCurrency, getRestaurants, placeGroupOrder } from "@/lib/api";
 import type { FulfillmentType, RestaurantSummary } from "@/lib/types";
 import type { LocationSelection } from "@/lib/location";
@@ -157,13 +157,12 @@ export function CheckoutClient() {
         }))
       });
 
-      clearCart();
-
       if (batch.payment?.authorizationUrl) {
         window.location.assign(batch.payment.authorizationUrl);
         return;
       }
 
+      clearCart();
       router.push(`/orders/${batch.orders[0].id}`);
     } catch (nextError) {
       setError(nextError instanceof Error ? nextError.message : "Unable to place combined order");
@@ -175,15 +174,14 @@ export function CheckoutClient() {
   if (!isReady || !isCartReady || !isBrowseLocationReady || isLoading) {
     return (
       <Shell>
-        <RouteLoader
-          fullScreen={false}
-          title="Preparing checkout"
-          message={showSlowLoadNotice
-            ? "This is taking longer than usual, but checkout is still loading."
-            : "Loading your basket, delivery location, and restaurant details."}
-        />
+        <CartLoadingSkeleton />
+        {showSlowLoadNotice ? <p role="status" className="mx-auto mt-4 max-w-3xl text-center text-base text-ink/75">This is taking longer than usual. Checkout is still loading.</p> : null}
       </Shell>
     );
+  }
+
+  if (error && /connect|network|offline/i.test(error)) {
+    return <Shell><ConnectionLostState onRetry={() => window.location.reload()} /></Shell>;
   }
 
   if (error && restaurants.length === 0) {
@@ -244,22 +242,7 @@ export function CheckoutClient() {
   }
 
   if (items.length === 0) {
-    return (
-      <Shell>
-        <div className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
-          <h2 className="text-2xl font-semibold text-ink">Your cart is empty</h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-ink/70">
-            Browse restaurants, add the dishes you want, and return here when you are ready to place your order.
-          </p>
-          <Link
-            href="/#marketplace"
-            className="mt-6 inline-flex rounded-full bg-ember px-6 py-3 text-sm font-semibold text-white"
-          >
-            Browse restaurants
-          </Link>
-        </div>
-      </Shell>
-    );
+    return <Shell><EmptyCartState /></Shell>;
   }
 
   return (
@@ -348,15 +331,17 @@ export function CheckoutClient() {
                           <button
                             type="button"
                             onClick={() => setQuantity(item.menuItemId, item.quantity - 1)}
-                            className="h-10 w-10 rounded-full border border-white/15 text-lg"
+                            aria-label={`Remove one ${item.itemName}`}
+                            className="h-12 w-12 rounded-xl border border-white/15 text-lg"
                           >
                             -
                           </button>
-                          <span className="w-8 text-center text-sm font-semibold">{item.quantity}</span>
+                          <span aria-live="polite" className="w-8 text-center text-base font-semibold">{item.quantity}</span>
                           <button
                             type="button"
                             onClick={() => setQuantity(item.menuItemId, item.quantity + 1)}
-                            className="h-10 w-10 rounded-full border border-white/15 text-lg"
+                            aria-label={`Add one ${item.itemName}`}
+                            className="h-12 w-12 rounded-xl border border-white/15 text-lg"
                           >
                             +
                           </button>
@@ -416,7 +401,7 @@ export function CheckoutClient() {
             type="button"
             onClick={() => void handleSubmit()}
             disabled={isSubmitting || items.length === 0}
-            className="mt-8 inline-flex w-full justify-center rounded-full bg-citrus px-6 py-3 text-sm font-semibold text-ink disabled:cursor-not-allowed disabled:opacity-60"
+            className="primary-action mt-8 w-full disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Placing combined order..." : "Place combined order"}
           </button>
