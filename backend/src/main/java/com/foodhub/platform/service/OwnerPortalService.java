@@ -16,6 +16,7 @@ import com.foodhub.platform.dto.UpdateMenuItemRequest;
 import com.foodhub.platform.dto.UpdateMenuItemAvailabilityRequest;
 import com.foodhub.platform.model.AppUser;
 import com.foodhub.platform.model.FoodOrder;
+import com.foodhub.platform.model.FulfillmentType;
 import com.foodhub.platform.model.MenuItem;
 import com.foodhub.platform.model.OrderItem;
 import com.foodhub.platform.model.OrderStatus;
@@ -189,9 +190,12 @@ public class OwnerPortalService {
 
         OrderStatus nextStatus = switch (order.getStatus()) {
             case RECEIVED -> OrderStatus.PREPARING;
-            case PREPARING -> OrderStatus.OUT_FOR_DELIVERY;
-            case OUT_FOR_DELIVERY, DELIVERED ->
-                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Restaurant owners can only move orders up to out for delivery");
+            case PREPARING -> order.getFulfillmentType() == FulfillmentType.PICKUP
+                    ? OrderStatus.READY_FOR_PICKUP
+                    : OrderStatus.OUT_FOR_DELIVERY;
+            case READY_FOR_PICKUP -> OrderStatus.PICKED_UP;
+            case OUT_FOR_DELIVERY, DELIVERED, PICKED_UP ->
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, "This order has no further restaurant status changes");
         };
         order.setStatus(nextStatus);
         FoodOrder saved = orderRepository.save(order);
@@ -428,6 +432,7 @@ public class OwnerPortalService {
                 order.getDeliveryPerson() == null ? null : order.getDeliveryPerson().getProfileImageUrl(),
                 order.getDeliveryPerson() == null ? null : order.getDeliveryPerson().getVehicleType(),
                 order.getDeliveryPerson() == null ? null : orderRepository.countByDeliveryPersonId(order.getDeliveryPerson().getId()),
+                order.getFulfillmentType(),
                 order.getStatus(),
                 order.getPaymentStatus(),
                 order.getPaymentReference(),
@@ -442,7 +447,7 @@ public class OwnerPortalService {
                 order.getSubtotal(),
                 order.getTotal(),
                 order.getCreatedAt(),
-                order.getStatus() == OrderStatus.DELIVERED ? order.getUpdatedAt() : null,
+                order.getStatus() == OrderStatus.DELIVERED || order.getStatus() == OrderStatus.PICKED_UP ? order.getUpdatedAt() : null,
                 items,
                 false,
                 payment

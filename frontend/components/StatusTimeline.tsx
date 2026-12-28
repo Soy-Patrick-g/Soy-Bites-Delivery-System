@@ -1,19 +1,22 @@
-import { OrderStatus } from "@/lib/types";
-
-const statuses: OrderStatus[] = ["RECEIVED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
+import type { FulfillmentType, OrderStatus } from "@/lib/types";
 
 const labels: Record<OrderStatus, string> = {
   RECEIVED: "Received",
   PREPARING: "Preparing",
   OUT_FOR_DELIVERY: "Out for delivery",
-  DELIVERED: "Delivered"
+  DELIVERED: "Delivered",
+  READY_FOR_PICKUP: "Ready for pickup",
+  PICKED_UP: "Picked up"
 };
 
-export function StatusTimeline({ current }: { current: OrderStatus }) {
+export function StatusTimeline({ current, fulfillmentType }: { current: OrderStatus; fulfillmentType: FulfillmentType }) {
+  const statuses: OrderStatus[] = fulfillmentType === "PICKUP"
+    ? ["RECEIVED", "PREPARING", "READY_FOR_PICKUP", "PICKED_UP"]
+    : ["RECEIVED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
   const activeIndex = statuses.indexOf(current);
 
   return (
-    <div className="grid gap-4 md:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {statuses.map((status, index) => {
         const active = index <= activeIndex;
         return (

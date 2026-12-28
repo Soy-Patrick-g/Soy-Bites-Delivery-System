@@ -8,6 +8,7 @@ import com.foodhub.platform.dto.PlaceGroupOrderRequest;
 import com.foodhub.platform.dto.PlaceOrderRequest;
 import com.foodhub.platform.model.AppUser;
 import com.foodhub.platform.model.FoodOrder;
+import com.foodhub.platform.model.FulfillmentType;
 import com.foodhub.platform.model.MenuItem;
 import com.foodhub.platform.model.OrderItem;
 import com.foodhub.platform.model.OrderStatus;
@@ -77,9 +78,8 @@ public class OrderService {
         FoodOrder order = new FoodOrder();
         order.setCustomer(customer);
         order.setRestaurant(restaurant);
-        order.setDeliveryAddress(request.deliveryAddress());
-        order.setDeliveryLatitude(request.deliveryLatitude());
-        order.setDeliveryLongitude(request.deliveryLongitude());
+        FulfillmentType fulfillmentType = normalizeFulfillmentType(request.fulfillmentType());
+        setFulfillmentLocation(order, fulfillmentType, restaurant, request.deliveryAddress(), request.deliveryLatitude(), request.deliveryLongitude());
 
         BigDecimal subtotal = BigDecimal.ZERO;
         for (var itemRequest : request.items()) {
@@ -98,14 +98,13 @@ public class OrderService {
             order.addItem(orderItem);
         }
 
-        double distanceKm = geoService.distanceInKm(
-                request.deliveryLatitude(),
-                request.deliveryLongitude(),
-                restaurant.getLatitude(),
-                restaurant.getLongitude()
-        );
+        double distanceKm = fulfillmentType == FulfillmentType.PICKUP
+                ? 0.0
+                : geoService.distanceInKm(request.deliveryLatitude(), request.deliveryLongitude(), restaurant.getLatitude(), restaurant.getLongitude());
 
-        BigDecimal deliveryFee = geoService.calculateDeliveryFee(distanceKm);
+        BigDecimal deliveryFee = fulfillmentType == FulfillmentType.PICKUP
+                ? BigDecimal.ZERO
+                : geoService.calculateDeliveryFee(distanceKm);
         order.setDistanceKm(distanceKm);
         order.setSubtotal(subtotal);
         order.setDeliveryFee(deliveryFee);
@@ -132,6 +131,11 @@ public class OrderService {
         AppUser customer = appUserRepository.findByEmailIgnoreCase(request.customerEmail())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
 
+        FulfillmentType fulfillmentType = normalizeFulfillmentType(request.fulfillmentType());
+        if (fulfillmentType == FulfillmentType.DELIVERY) {
+            validateDeliveryLocation(request.deliveryAddress(), request.deliveryLatitude(), request.deliveryLongitude());
+        }
+
         String groupReference = "FH-GRP-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         var groupedRequests = request.items().stream()
                 .collect(java.util.stream.Collectors.groupingBy(itemRequest -> {
@@ -149,9 +153,7 @@ public class OrderService {
             FoodOrder order = new FoodOrder();
             order.setCustomer(customer);
             order.setRestaurant(restaurant);
-            order.setDeliveryAddress(request.deliveryAddress());
-            order.setDeliveryLatitude(request.deliveryLatitude());
-            order.setDeliveryLongitude(request.deliveryLongitude());
+            setFulfillmentLocation(order, fulfillmentType, restaurant, request.deliveryAddress(), request.deliveryLatitude(), request.deliveryLongitude());
             order.setGroupReference(groupReference);
 
             BigDecimal subtotal = BigDecimal.ZERO;
@@ -168,14 +170,13 @@ public class OrderService {
                 order.addItem(orderItem);
             }
 
-            double distanceKm = geoService.distanceInKm(
-                    request.deliveryLatitude(),
-                    request.deliveryLongitude(),
-                    restaurant.getLatitude(),
-                    restaurant.getLongitude()
-            );
+            double distanceKm = fulfillmentType == FulfillmentType.PICKUP
+                    ? 0.0
+                    : geoService.distanceInKm(request.deliveryLatitude(), request.deliveryLongitude(), restaurant.getLatitude(), restaurant.getLongitude());
 
-            BigDecimal deliveryFee = geoService.calculateDeliveryFee(distanceKm);
+            BigDecimal deliveryFee = fulfillmentType == FulfillmentType.PICKUP
+                    ? BigDecimal.ZERO
+                    : geoService.calculateDeliveryFee(distanceKm);
             order.setDistanceKm(distanceKm);
             order.setSubtotal(subtotal);
             order.setDeliveryFee(deliveryFee);
@@ -289,9 +290,12 @@ public class OrderService {
 
         OrderStatus nextStatus = switch (order.getStatus()) {
             case RECEIVED -> OrderStatus.PREPARING;
-            case PREPARING -> OrderStatus.OUT_FOR_DELIVERY;
+            case PREPARING -> order.getFulfillmentType() == FulfillmentType.PICKUP
+                    ? OrderStatus.READY_FOR_PICKUP
+                    : OrderStatus.OUT_FOR_DELIVERY;
             case OUT_FOR_DELIVERY -> OrderStatus.DELIVERED;
-            case DELIVERED -> OrderStatus.DELIVERED;
+            case READY_FOR_PICKUP -> OrderStatus.PICKED_UP;
+            case DELIVERED, PICKED_UP -> order.getStatus();
         };
         order.setStatus(nextStatus);
         FoodOrder saved = orderRepository.save(order);
@@ -327,7 +331,8 @@ public class OrderService {
         if (requester.getRole() == UserRole.DELIVERY
                 && ((order.getDeliveryPerson() != null
                 && order.getDeliveryPerson().getEmail().equalsIgnoreCase(requesterEmail))
-                || (order.getStatus() == OrderStatus.OUT_FOR_DELIVERY
+                || (order.getFulfillmentType() == FulfillmentType.DELIVERY
+                && order.getStatus() == OrderStatus.OUT_FOR_DELIVERY
                 && order.getDeliveryPerson() == null
                 && order.getPaymentStatus() == PaymentStatus.PAID))) {
             return;
@@ -361,6 +366,7 @@ public class OrderService {
                 order.getDeliveryPerson() == null ? null : order.getDeliveryPerson().getProfileImageUrl(),
                 order.getDeliveryPerson() == null ? null : order.getDeliveryPerson().getVehicleType(),
                 order.getDeliveryPerson() == null ? null : orderRepository.countByDeliveryPersonId(order.getDeliveryPerson().getId()),
+                order.getFulfillmentType(),
                 order.getStatus(),
                 order.getPaymentStatus(),
                 order.getPaymentReference(),
@@ -375,10 +381,44 @@ public class OrderService {
                 order.getSubtotal(),
                 order.getTotal(),
                 order.getCreatedAt(),
-                order.getStatus() == OrderStatus.DELIVERED ? order.getUpdatedAt() : null,
+                isOrderComplete(order) ? order.getUpdatedAt() : null,
                 items,
                 reviewRepository.existsByOrderId(order.getId()),
                 payment
         );
+    }
+
+    private FulfillmentType normalizeFulfillmentType(FulfillmentType fulfillmentType) {
+        return fulfillmentType == null ? FulfillmentType.DELIVERY : fulfillmentType;
+    }
+
+    private void setFulfillmentLocation(FoodOrder order,
+                                        FulfillmentType fulfillmentType,
+                                        Restaurant restaurant,
+                                        String deliveryAddress,
+                                        Double deliveryLatitude,
+                                        Double deliveryLongitude) {
+        order.setFulfillmentType(fulfillmentType);
+        if (fulfillmentType == FulfillmentType.PICKUP) {
+            order.setDeliveryAddress(restaurant.getAddress());
+            order.setDeliveryLatitude(restaurant.getLatitude());
+            order.setDeliveryLongitude(restaurant.getLongitude());
+            return;
+        }
+
+        validateDeliveryLocation(deliveryAddress, deliveryLatitude, deliveryLongitude);
+        order.setDeliveryAddress(deliveryAddress.trim());
+        order.setDeliveryLatitude(deliveryLatitude);
+        order.setDeliveryLongitude(deliveryLongitude);
+    }
+
+    private void validateDeliveryLocation(String address, Double latitude, Double longitude) {
+        if (address == null || address.isBlank() || latitude == null || longitude == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a delivery location before placing this order");
+        }
+    }
+
+    private boolean isOrderComplete(FoodOrder order) {
+        return order.getStatus() == OrderStatus.DELIVERED || order.getStatus() == OrderStatus.PICKED_UP;
     }
 }

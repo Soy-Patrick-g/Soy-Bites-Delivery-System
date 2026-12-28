@@ -54,9 +54,9 @@ export default async function ReceiptPage({ params }: ReceiptPageProps) {
 
           <div className="grid gap-8 border-b border-ink/10 py-8 md:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-olive">Delivered to</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-olive">{leadOrder.fulfillmentType === "PICKUP" ? "Pickup orders" : "Delivered to"}</p>
               <p className="mt-3 text-lg font-semibold text-ink">{leadOrder.customerName}</p>
-              <p className="mt-2 text-sm leading-6 text-ink/70">{leadOrder.deliveryAddress}</p>
+              <p className="mt-2 text-sm leading-6 text-ink/70">{leadOrder.fulfillmentType === "PICKUP" ? "Collect each restaurant order at its pickup location below." : leadOrder.deliveryAddress}</p>
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-olive">Receipt details</p>
@@ -70,7 +70,7 @@ export default async function ReceiptPage({ params }: ReceiptPageProps) {
                   <dd>{batch.orders.length}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt>Combined delivery</dt>
+                  <dt>{leadOrder.fulfillmentType === "PICKUP" ? "Pickup fees" : "Combined delivery"}</dt>
                   <dd>{formatCurrency(batch.deliveryFee)}</dd>
                 </div>
               </dl>
@@ -84,6 +84,7 @@ export default async function ReceiptPage({ params }: ReceiptPageProps) {
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-olive">Restaurant order #{order.id}</p>
                     <h3 className="mt-2 text-2xl font-semibold text-ink">{order.restaurantName}</h3>
+                    {order.fulfillmentType === "PICKUP" ? <p className="mt-2 text-sm text-ink/70">Pickup at {order.deliveryAddress}</p> : null}
                     <p className="mt-2 text-sm text-ink/65">
                       Status {formatOrderStatus(order.status)} • Payment {formatPaymentStatus(order.paymentStatus)}
                     </p>
@@ -123,7 +124,7 @@ export default async function ReceiptPage({ params }: ReceiptPageProps) {
                       <span>{formatCurrency(order.subtotal)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Delivery share</span>
+                      <span>{order.fulfillmentType === "PICKUP" ? "Pickup fee" : "Delivery share"}</span>
                       <span>{formatCurrency(order.deliveryFee)}</span>
                     </div>
                     <div className="flex justify-between text-base font-semibold text-ink">
@@ -143,7 +144,7 @@ export default async function ReceiptPage({ params }: ReceiptPageProps) {
                 <span>{formatCurrency(batch.subtotal)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Delivery fee</span>
+                <span>{leadOrder.fulfillmentType === "PICKUP" ? "Pickup fees" : "Delivery fee"}</span>
                 <span>{formatCurrency(batch.deliveryFee)}</span>
               </div>
               <div className="flex justify-between text-lg font-semibold text-ink">

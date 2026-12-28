@@ -12,7 +12,7 @@ import { LocationMap } from "@/components/LocationMap";
 import { RouteLoader } from "@/components/RouteLoader";
 import { useSlowLoadNotice } from "@/hooks/useSlowLoadNotice";
 import { formatCurrency, getRestaurants, placeGroupOrder } from "@/lib/api";
-import { RestaurantSummary } from "@/lib/types";
+import type { FulfillmentType, RestaurantSummary } from "@/lib/types";
 import type { LocationSelection } from "@/lib/location";
 
 export function CheckoutClient() {
@@ -27,6 +27,8 @@ export function CheckoutClient() {
     latitude: 5.56,
     longitude: -0.205
   });
+  const [fulfillmentType, setFulfillmentType] = useState<FulfillmentType>("DELIVERY");
+  const [locationError, setLocationError] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,7 +43,7 @@ export function CheckoutClient() {
   }, [browseLocation, deliveryLocation.address, isBrowseLocationReady]);
 
   useEffect(() => {
-    if (!deliveryLocation.address) {
+    if (fulfillmentType === "DELIVERY" && !deliveryLocation.address) {
       setIsLoading(false);
       return;
     }
@@ -50,10 +52,10 @@ export function CheckoutClient() {
       try {
         setIsLoading(true);
         setError(null);
-        setRestaurants(await getRestaurants({
+        setRestaurants(await getRestaurants(fulfillmentType === "DELIVERY" ? {
           latitude: deliveryLocation.latitude,
           longitude: deliveryLocation.longitude
-        }));
+        } : undefined));
       } catch (nextError) {
         setError(nextError instanceof Error ? nextError.message : "Unable to load checkout data");
       } finally {
@@ -62,7 +64,7 @@ export function CheckoutClient() {
     }
 
     void loadRestaurants();
-  }, [deliveryLocation.address, deliveryLocation.latitude, deliveryLocation.longitude]);
+  }, [deliveryLocation.address, deliveryLocation.latitude, deliveryLocation.longitude, fulfillmentType]);
 
   const restaurantById = useMemo(
     () => new Map(restaurants.map((restaurant) => [restaurant.id, restaurant])),
@@ -70,18 +72,19 @@ export function CheckoutClient() {
   );
 
   const groupedItems = useMemo(() => {
-    const groups = new Map<number, { restaurantName: string; deliveryFee: number; items: typeof items }>();
+    const groups = new Map<number, { restaurantName: string; restaurantAddress?: string; deliveryFee: number; items: typeof items }>();
 
     for (const item of items) {
       const restaurant = restaurantById.get(item.restaurantId);
       const current = groups.get(item.restaurantId);
-      const deliveryFee = restaurant?.estimatedDeliveryFee ?? 0;
+      const deliveryFee = fulfillmentType === "PICKUP" ? 0 : restaurant?.estimatedDeliveryFee ?? 0;
 
       if (current) {
         current.items.push(item);
       } else {
         groups.set(item.restaurantId, {
           restaurantName: item.restaurantName,
+          restaurantAddress: restaurant?.address,
           deliveryFee,
           items: [item]
         });
@@ -89,7 +92,7 @@ export function CheckoutClient() {
     }
 
     return Array.from(groups.values());
-  }, [items, restaurantById]);
+  }, [items, restaurantById, fulfillmentType]);
 
   const deliveryFee = groupedItems.reduce((sum, group) => sum + group.deliveryFee, 0);
   const total = subtotal + deliveryFee;
@@ -134,11 +137,17 @@ export function CheckoutClient() {
       return;
     }
 
+    if (fulfillmentType === "DELIVERY" && !deliveryLocation.address.trim()) {
+      setLocationError("Choose a delivery location.");
+      return;
+    }
+
     try {
       setIsSubmitting(true);
       setError(null);
       const batch = await placeGroupOrder(session.token, {
-        deliveryAddress: deliveryLocation.address,
+        fulfillmentType,
+        deliveryAddress: fulfillmentType === "DELIVERY" ? deliveryLocation.address : "",
         deliveryLatitude: deliveryLocation.latitude,
         deliveryLongitude: deliveryLocation.longitude,
         customerEmail: session.email,
@@ -258,23 +267,29 @@ export function CheckoutClient() {
       <section className="grid gap-8 lg:grid-cols-[1fr_420px]">
         <div className="space-y-8">
           <section className="rounded-[32px] border border-white/50 bg-white/85 p-5 shadow-soft sm:p-6 lg:p-8">
-            <h2 className="text-2xl font-semibold text-ink">Delivery details</h2>
+            <h2 className="text-2xl font-semibold text-ink">How you’ll get your order</h2>
+            <div role="group" aria-label="Fulfillment method" className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-cream p-1">
+              <button type="button" aria-pressed={fulfillmentType === "DELIVERY"} onClick={() => { setFulfillmentType("DELIVERY"); setLocationError(""); }} className={`min-h-12 rounded-lg px-4 font-semibold ${fulfillmentType === "DELIVERY" ? "bg-white text-ink shadow-sm" : "text-ink/75"}`}>Delivery</button>
+              <button type="button" aria-pressed={fulfillmentType === "PICKUP"} onClick={() => { setFulfillmentType("PICKUP"); setLocationError(""); }} className={`min-h-12 rounded-lg px-4 font-semibold ${fulfillmentType === "PICKUP" ? "bg-white text-ink shadow-sm" : "text-ink/75"}`}>Pickup</button>
+            </div>
+            <p className="mt-3 text-base leading-6 text-ink/75">{fulfillmentType === "DELIVERY" ? "A rider brings your order to the location you choose." : "Go to each restaurant in your cart and collect your order there."}</p>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               <Field label="Customer name" value={session.fullName} readOnly />
               <Field label="Email address" value={session.email} readOnly />
-              <div className="md:col-span-2">
+              {fulfillmentType === "DELIVERY" ? <div className="md:col-span-2">
                 <LocationPicker
                   title="Drop-off location"
                   description="Search for the delivery address, use your current location, or click the map to choose where your order should arrive."
                   value={deliveryLocation}
-                  onChange={setDeliveryLocation}
+                  onChange={(nextLocation) => { setDeliveryLocation(nextLocation); if (nextLocation.address.trim()) setLocationError(""); }}
                   heightClassName="h-[340px]"
                 />
-              </div>
+                {locationError ? <p role="alert" className="mt-2 text-base font-medium text-red-800">{locationError}</p> : null}
+              </div> : null}
             </div>
           </section>
 
-          <section className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
+          {fulfillmentType === "DELIVERY" ? <section className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-sm uppercase tracking-[0.18em] text-olive">Route planning</p>
@@ -285,7 +300,13 @@ export function CheckoutClient() {
               </p>
             </div>
             <LocationMap restaurants={mappedRestaurants} deliveryPoint={deliveryPoint} />
-          </section>
+          </section> : <section className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-olive">Pickup locations</p>
+            <h2 className="mt-2 text-2xl font-semibold text-ink">Collect each restaurant order</h2>
+            <div className="mt-4 grid gap-3">
+              {groupedItems.map((group) => <div key={group.restaurantName} className="rounded-xl bg-cream p-4"><p className="font-semibold text-ink">{group.restaurantName}</p><p className="mt-1 text-base text-ink/80">{group.restaurantAddress ?? "Pickup address unavailable"}</p></div>)}
+            </div>
+          </section>}
 
           <section className="rounded-[32px] bg-ink p-5 text-cream shadow-soft sm:p-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -306,7 +327,7 @@ export function CheckoutClient() {
                       <p className="text-xs uppercase tracking-[0.16em] text-citrus">Restaurant</p>
                       <h3 className="mt-2 text-2xl font-semibold">{group.restaurantName}</h3>
                     </div>
-                    <p className="text-sm text-cream/70">{formatCurrency(group.deliveryFee)} delivery</p>
+                    <p className="text-sm text-cream/70">{fulfillmentType === "PICKUP" ? "Pickup · no delivery fee" : `${formatCurrency(group.deliveryFee)} delivery`}</p>
                   </div>
 
                   <div className="mt-5 space-y-4">
@@ -357,7 +378,7 @@ export function CheckoutClient() {
               <div key={group.restaurantName} className="rounded-3xl bg-white/8 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <p className="font-semibold">{group.restaurantName}</p>
-                  <span className="text-sm text-cream/65">{formatCurrency(group.deliveryFee)} delivery</span>
+                  <span className="text-sm text-cream/65">{fulfillmentType === "PICKUP" ? "Pickup" : `${formatCurrency(group.deliveryFee)} delivery`}</span>
                 </div>
                 <div className="mt-4 space-y-3 text-sm">
                   {group.items.map((item) => (
@@ -380,7 +401,7 @@ export function CheckoutClient() {
               <span>{formatCurrency(subtotal)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-cream/70">Delivery</span>
+                <span className="text-cream/70">{fulfillmentType === "PICKUP" ? "Pickup fee" : "Delivery"}</span>
               <span>{formatCurrency(deliveryFee)}</span>
             </div>
             <div className="flex justify-between text-lg font-semibold">

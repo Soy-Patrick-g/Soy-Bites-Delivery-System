@@ -45,6 +45,10 @@ public class FoodOrder {
     private OrderStatus status = OrderStatus.RECEIVED;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "fulfillment_type", length = 20)
+    private FulfillmentType fulfillmentType = FulfillmentType.DELIVERY;
+
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private PaymentStatus paymentStatus = PaymentStatus.PENDING;
 
@@ -137,6 +141,14 @@ public class FoodOrder {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public FulfillmentType getFulfillmentType() {
+        return fulfillmentType == null ? FulfillmentType.DELIVERY : fulfillmentType;
+    }
+
+    public void setFulfillmentType(FulfillmentType fulfillmentType) {
+        this.fulfillmentType = fulfillmentType == null ? FulfillmentType.DELIVERY : fulfillmentType;
     }
 
     public PaymentStatus getPaymentStatus() {

@@ -121,8 +121,8 @@ public class RestaurantService {
         if (!order.getCustomer().getId().equals(customer.getId())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only review your own delivered orders");
         }
-        if (order.getStatus() != OrderStatus.DELIVERED) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You can review a restaurant only after delivery");
+        if (order.getStatus() != OrderStatus.DELIVERED && order.getStatus() != OrderStatus.PICKED_UP) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You can review a restaurant after delivery or pickup");
         }
         if (reviewRepository.existsByOrderId(order.getId())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This order has already been reviewed");

@@ -30,7 +30,7 @@ export default async function OrderPage({ params }: OrderPageProps) {
           <div>
             <h1 className="text-4xl font-semibold">Order #{order.id}</h1>
             <p className="mt-3 text-cream/70">
-              {order.restaurantName} to {order.deliveryAddress}
+              {order.fulfillmentType === "PICKUP" ? `Pickup at ${order.restaurantName}: ${order.deliveryAddress}` : `${order.restaurantName} to ${order.deliveryAddress}`}
             </p>
             {order.groupReference ? (
               <p className="mt-2 text-sm text-citrus">
@@ -62,10 +62,10 @@ export default async function OrderPage({ params }: OrderPageProps) {
       </div>
 
       <section className="mt-8">
-        <StatusTimeline current={order.status} />
+        <StatusTimeline current={order.status} fulfillmentType={order.fulfillmentType} />
       </section>
 
-      <section className="mt-8 rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
+      {order.fulfillmentType === "DELIVERY" ? <section className="mt-8 rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm uppercase tracking-[0.18em] text-olive">Delivery map</p>
@@ -94,7 +94,7 @@ export default async function OrderPage({ params }: OrderPageProps) {
             longitude: order.deliveryLongitude
           }}
         />
-      </section>
+      </section> : <section className="mt-8 rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-olive">Pickup location</p><h2 className="mt-2 text-2xl font-semibold text-ink">{order.restaurantName}</h2><p className="mt-2 text-base text-ink/80">{order.deliveryAddress}</p><p className="mt-3 text-base text-ink/75">Collect this order from the restaurant when its status is Ready for pickup.</p></section>}
 
       <section className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="rounded-[32px] border border-white/50 bg-white/90 p-5 shadow-soft sm:p-6 lg:p-8">
@@ -120,7 +120,7 @@ export default async function OrderPage({ params }: OrderPageProps) {
               <span>{formatCurrency(order.subtotal)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-ink/65">Delivery</span>
+              <span className="text-ink/65">{order.fulfillmentType === "PICKUP" ? "Pickup fee" : "Delivery"}</span>
               <span>{formatCurrency(order.deliveryFee)}</span>
             </div>
             <div className="flex justify-between border-t border-ink/10 pt-3 text-lg font-semibold">
@@ -129,15 +129,15 @@ export default async function OrderPage({ params }: OrderPageProps) {
             </div>
           </div>
           <div className="mt-6 rounded-2xl bg-cream px-4 py-4 text-sm text-ink/70">
-            <p className="font-semibold text-ink">Delivery rider</p>
-            <p className="mt-2">
-              {order.deliveryPersonName
+            <p className="font-semibold text-ink">{order.fulfillmentType === "PICKUP" ? "Pickup" : "Delivery rider"}</p>
+            <p className="mt-2">{order.fulfillmentType === "PICKUP"
+              ? "Collect this order at the restaurant when its status is Ready for pickup."
+              : order.deliveryPersonName
                 ? `${order.deliveryPersonName}${order.deliveryPersonEmail ? ` (${order.deliveryPersonEmail})` : ""}`
-                : "A rider will appear here once the order has been claimed for delivery."}
-            </p>
+                : "A rider will appear here once the order has been claimed for delivery."}</p>
           </div>
           <p className="mt-6 rounded-2xl bg-olive/10 px-4 py-3 text-sm text-olive">
-            This page will update as your order moves through preparation and delivery.
+            {order.fulfillmentType === "PICKUP" ? "This page follows your order through preparation and pickup." : "This page will update as your order moves through preparation and delivery."}
           </p>
         </aside>
       </section>

@@ -4,7 +4,9 @@ const orderStatusLabels: Record<OrderStatus, string> = {
   RECEIVED: "Received",
   PREPARING: "Preparing",
   OUT_FOR_DELIVERY: "Out for delivery",
-  DELIVERED: "Delivered"
+  DELIVERED: "Delivered",
+  READY_FOR_PICKUP: "Ready for pickup",
+  PICKED_UP: "Picked up"
 };
 
 const paymentStatusLabels: Record<PaymentStatus, string> = {

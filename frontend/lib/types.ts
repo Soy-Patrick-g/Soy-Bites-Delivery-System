@@ -70,7 +70,9 @@ export type RestaurantDetail = RestaurantSummary & {
   reviews: Review[];
 };
 
-export type OrderStatus = "RECEIVED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED";
+export type FulfillmentType = "DELIVERY" | "PICKUP";
+
+export type OrderStatus = "RECEIVED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "READY_FOR_PICKUP" | "PICKED_UP";
 
 export type PaymentStatus = "PENDING" | "INITIALIZED" | "PAID" | "FAILED";
 
@@ -102,6 +104,7 @@ export type Order = {
   deliveryPersonProfileImageUrl?: string | null;
   deliveryPersonVehicleType?: string | null;
   deliveryPersonCompletedDeliveries?: number | null;
+  fulfillmentType: FulfillmentType;
   status: OrderStatus;
   paymentStatus: PaymentStatus;
   paymentReference: string;
@@ -460,6 +463,7 @@ export type VerifyResetTokenResult = {
 };
 
 export type PlaceOrderPayload = {
+  fulfillmentType: FulfillmentType;
   restaurantId: number;
   deliveryAddress: string;
   deliveryLatitude: number;
@@ -472,6 +476,7 @@ export type PlaceOrderPayload = {
 };
 
 export type PlaceGroupOrderPayload = {
+  fulfillmentType: FulfillmentType;
   deliveryAddress: string;
   deliveryLatitude: number;
   deliveryLongitude: number;

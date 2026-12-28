@@ -48,12 +48,12 @@ export function OrderReviewPanel({ orderId, orderStatus, restaurantName, reviewe
     }
   }
 
-  if (orderStatus !== "DELIVERED") {
+  if (orderStatus !== "DELIVERED" && orderStatus !== "PICKED_UP") {
     return (
       <section id="review" className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
         <h2 className="text-2xl font-semibold text-ink">Review this restaurant</h2>
         <p className="mt-4 text-sm leading-7 text-ink/70">
-          Reviews unlock after the order is marked delivered. Come back once your delivery is complete.
+          Reviews unlock after the order is marked delivered or picked up.
         </p>
       </section>
     );
@@ -99,7 +99,7 @@ export function OrderReviewPanel({ orderId, orderStatus, restaurantName, reviewe
     <section id="review" className="rounded-[32px] border border-ink/10 bg-white/90 p-8 shadow-soft">
       <h2 className="text-2xl font-semibold text-ink">Review {restaurantName}</h2>
       <p className="mt-3 text-sm leading-7 text-ink/70">
-        Your order is delivered, so you can now rate the food and service for this restaurant.
+        Your order is complete, so you can now rate the food and service for this restaurant.
       </p>
 
       {error ? <p className="mt-5 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}

@@ -229,12 +229,16 @@ function OrderCard(props: { order: Order; busy: boolean; onAdvance: () => void }
     props.order.status === "RECEIVED"
       ? "Start preparing"
       : props.order.status === "PREPARING"
-        ? "Mark out for delivery"
-        : props.order.status === "OUT_FOR_DELIVERY"
-          ? "Waiting for rider"
+        ? props.order.fulfillmentType === "PICKUP" ? "Mark ready for pickup" : "Mark out for delivery"
+        : props.order.status === "READY_FOR_PICKUP"
+          ? "Confirm customer pickup"
+          : props.order.status === "OUT_FOR_DELIVERY"
+            ? "Waiting for rider"
           : "Completed";
 
-  const canAdvance = props.order.status === "RECEIVED" || props.order.status === "PREPARING";
+  const canAdvance = props.order.status === "RECEIVED"
+    || props.order.status === "PREPARING"
+    || props.order.status === "READY_FOR_PICKUP";
 
   return (
     <article className="rounded-[28px] border border-ink/10 bg-cream px-5 py-5">
@@ -242,7 +246,7 @@ function OrderCard(props: { order: Order; busy: boolean; onAdvance: () => void }
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-olive">Order #{props.order.id}</p>
           <h3 className="mt-2 text-xl font-semibold text-ink">{props.order.customerName}</h3>
-          <p className="mt-2 text-sm text-ink/68">{props.order.deliveryAddress}</p>
+          <p className="mt-2 text-sm text-ink/68">{props.order.fulfillmentType === "PICKUP" ? `Pickup at ${props.order.deliveryAddress}` : props.order.deliveryAddress}</p>
         </div>
         <div className="text-right">
           <p className="text-sm font-semibold text-ink">{formatOrderStatus(props.order.status)}</p>

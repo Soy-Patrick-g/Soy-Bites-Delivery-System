@@ -9,6 +9,7 @@ import com.foodhub.platform.dto.OrderResponse;
 import com.foodhub.platform.dto.PaymentInitializationResponse;
 import com.foodhub.platform.model.AppUser;
 import com.foodhub.platform.model.FoodOrder;
+import com.foodhub.platform.model.FulfillmentType;
 import com.foodhub.platform.model.OrderItem;
 import com.foodhub.platform.model.OrderStatus;
 import com.foodhub.platform.model.UserRole;
@@ -341,6 +342,7 @@ public class DeliveryPortalService {
                 order.getDeliveryPerson() == null ? null : order.getDeliveryPerson().getProfileImageUrl(),
                 order.getDeliveryPerson() == null ? null : order.getDeliveryPerson().getVehicleType(),
                 order.getDeliveryPerson() == null ? null : orderRepository.countByDeliveryPersonId(order.getDeliveryPerson().getId()),
+                order.getFulfillmentType(),
                 order.getStatus(),
                 order.getPaymentStatus(),
                 order.getPaymentReference(),
@@ -355,7 +357,7 @@ public class DeliveryPortalService {
                 order.getSubtotal(),
                 order.getTotal(),
                 order.getCreatedAt(),
-                order.getStatus() == OrderStatus.DELIVERED ? order.getUpdatedAt() : null,
+                order.getStatus() == OrderStatus.DELIVERED || order.getStatus() == OrderStatus.PICKED_UP ? order.getUpdatedAt() : null,
                 items,
                 false,
                 payment

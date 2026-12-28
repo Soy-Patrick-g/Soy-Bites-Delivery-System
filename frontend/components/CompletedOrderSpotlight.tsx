@@ -10,7 +10,7 @@ import type { Order } from "@/lib/types";
 export function CompletedOrderSpotlight({ order }: { order: Order }) {
   const { session } = useAuth();
 
-  if (order.status !== "DELIVERED") {
+  if (order.status !== "DELIVERED" && order.status !== "PICKED_UP") {
     return null;
   }
 

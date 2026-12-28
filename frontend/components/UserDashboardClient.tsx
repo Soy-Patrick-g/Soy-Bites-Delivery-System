@@ -135,7 +135,7 @@ export function UserDashboardClient() {
                   <div>
                     <p className="text-xs uppercase tracking-[0.16em] text-olive">Order #{order.id}</p>
                     <h3 className="mt-2 text-xl font-semibold text-ink">{order.restaurantName}</h3>
-                    <p className="mt-2 text-sm text-ink/68">{order.deliveryAddress}</p>
+                    <p className="mt-2 text-sm text-ink/68">{order.fulfillmentType === "PICKUP" ? `Pickup at ${order.deliveryAddress}` : order.deliveryAddress}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-semibold text-ink">{formatOrderStatus(order.status)}</p>
@@ -159,7 +159,7 @@ export function UserDashboardClient() {
                   >
                     View order
                   </Link>
-                  {order.status === "DELIVERED" && !order.reviewed ? (
+                  {(order.status === "DELIVERED" || order.status === "PICKED_UP") && !order.reviewed ? (
                     <Link
                       href={`/orders/${order.id}#review`}
                       className="rounded-full border border-olive/15 bg-white px-4 py-2 text-sm font-semibold text-olive"
